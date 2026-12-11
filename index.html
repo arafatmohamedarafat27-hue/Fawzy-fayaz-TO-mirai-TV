@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>فوزي فياز ميراي تي ڤي — Fawzy Fayaz Mirai TV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --navy-deep: #060916;
+      --navy-mid: #0D1429;
+      --sakura: #F48FB1;
+      --gold: #E5B85C;
+      --crimson: #D62839;
+      --glass-bg: rgba(11, 18, 38, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Cairo', 'Tajawal', 'Noto Sans Arabic', Tahoma, Arial, system-ui, sans-serif;
+      background-color: var(--navy-deep);
+      color: #F8FAFC;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    .studio-backdrop {
+      position: fixed; inset: 0; z-index: -2;
+      background-size: cover; background-position: center;
+      filter: brightness(0.36) saturate(1.15);
+      transform: scale(1.03);
+    }
+    .studio-vignette {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(229, 184, 92, 0.12), transparent 52%),
+        radial-gradient(circle at 15% 80%, rgba(244, 143, 177, 0.14), transparent 45%),
+        linear-gradient(180deg, rgba(6, 9, 22, 0.72) 0%, rgba(6, 9, 22, 0.88) 60%, rgba(6, 9, 22, 0.97) 100%);
+    }
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    /* Ultra-Luxury 3D Cinema Broadcast TV Bezel & Studio Tally Light */
+    .tv-tally-bar {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 16px; margin: 0 auto 8px auto;
+      background: linear-gradient(90deg, rgba(15,23,42,0.9), rgba(30,20,38,0.92), rgba(15,23,42,0.9));
+      border: 1px solid rgba(229, 184, 92, 0.35);
+      border-bottom: none;
+      border-radius: 14px 14px 0 0;
+      box-shadow: 0 -6px 24px rgba(229, 184, 92, 0.14);
+      font-size: 10px; font-weight: 900; letter-spacing: 0.14em; color: #FDE68A;
+    }
+    .tv-frame-3d {
+      background: linear-gradient(150deg, #25334A 0%, #0A0E19 38%, #131B2E 72%, #24192C 100%);
+      border: 2px solid rgba(229, 184, 92, 0.32);
+      box-shadow:
+        0 36px 95px rgba(0, 0, 0, 0.88),
+        0 0 65px var(--tv-ambient, rgba(244, 143, 177, 0.26)),
+        0 0 120px rgba(229, 184, 92, 0.10),
+        inset 0 1.5px 2px rgba(255, 245, 220, 0.28),
+        inset 0 -2px 8px rgba(0, 0, 0, 0.7);
+      border-radius: 20px;
+      padding: 6px 6px 10px 6px;
+      position: relative;
+      transition: box-shadow 0.55s ease, border-color 0.55s ease;
+    }
+    .tv-frame-3d::before {
+      content: ''; position: absolute; inset: -1px; border-radius: 25px; padding: 1px;
+      background: linear-gradient(135deg, rgba(229,184,92,0.45), rgba(244,143,177,0.28), transparent 45%, rgba(229,184,92,0.35));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+    .studio-gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(229,184,92,0.48), rgba(244,143,177,0.42), transparent);
+    }
+    .tv-frame-gold {
+      background: linear-gradient(145deg, #4A3818 0%, #141008 48%, #63491E 100%);
+      border: 2px solid rgba(229, 184, 92, 0.6);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85), 0 0 45px rgba(229, 184, 92, 0.28);
+      border-radius: 22px;
+      padding: 12px 12px 18px 12px;
+      position: relative;
+    }
+    .tv-frame-glass {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.7);
+      border-radius: 20px;
+      padding: 10px 10px 16px 10px;
+      position: relative;
+    }
+    .tv-stand {
+      width: 34%; height: 10px; margin: 0 auto;
+      background: linear-gradient(90deg, transparent, #334155, #94A3B8, #334155, transparent);
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    }
+    @media (min-width: 640px) {
+      .tv-frame-3d, .tv-frame-gold, .tv-frame-glass { padding: 10px 10px 12px 10px; border-radius: 24px; }
+    }
+    .tv-screen-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 76vh;
+      margin: 0 auto;
+      background: #02040A;
+      border-radius: 12px;
+      overflow: hidden;
+      contain: layout paint;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    /* Power Off CRT/OLED Effect */
+    .tv-powered-off .tv-screen-content {
+      transform: scaleY(0.008) scaleX(0.15);
+      opacity: 0;
+      filter: brightness(4);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+    }
+    .tv-screen-content {
+      position: absolute; inset: 0;
+      transition: transform 0.38s ease, opacity 0.35s ease;
+    }
+    /* Channel Switch Static Transition */
+    @keyframes tvStaticFlash {
+      0% { opacity: 0; }
+      20% { opacity: 0.92; filter: contrast(2.2) brightness(1.4); }
+      65% { opacity: 0.45; }
+      100% { opacity: 0; }
+    }
+    .tv-static-overlay {
+      position: absolute; inset: 0; z-index: 35; pointer-events: none; opacity: 0;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.14) 0px, rgba(0,0,0,0.4) 2px, transparent 4px),
+        radial-gradient(circle, rgba(244,143,177,0.22), rgba(6,9,22,0.95));
+    }
+    .tv-static-overlay.active { animation: tvStaticFlash 0.48s ease-out forwards; }
+
+    /* Authentic RTL Arabic Scrolling Ticker */
+    @keyframes rtlTickerScroll {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .ticker-track {
+      display: inline-block;
+      white-space: nowrap;
+      will-change: transform;
+      animation: rtlTickerScroll var(--ticker-speed, 28s) linear infinite;
+    }
+    .ticker-track.paused { animation-play-state: paused !important; }
+
+    /* Falling Sakura Petals */
+    @keyframes sakuraFall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.75; }
+      100% { transform: translate3d(-14vw, 108vh, 0) rotate(320deg); opacity: 0; }
+    }
+    .sakura-petal {
+      position: fixed; top: -5vh; z-index: 1; pointer-events: none;
+      width: 14px; height: 10px;
+      background: radial-gradient(circle at 30% 30%, #FFD6E5, #F48FB1 75%, #EC407A);
+      border-radius: 75% 25% 75% 25% / 60% 40% 60% 40%;
+      box-shadow: 0 0 8px rgba(244, 143, 177, 0.45);
+      animation: sakuraFall linear infinite;
+    }
+    body.reduced-motion .sakura-petal,
+    body.reduced-motion .aura-spin,
+    body.reduced-motion .live-pulse {
+      animation: none !important;
+      display: none !important;
+    }
+    body.reduced-motion .ticker-track { animation-duration: 55s !important; }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+    .aura-spin { animation: auraPulse 3.2s ease-in-out infinite; }
+
+    /* Realistic Remote Control Styling */
+    .remote-body {
+      background: linear-gradient(165deg, #1E2638 0%, #0B0F1A 55%, #131A29 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.75),
+        inset 0 1px 2px rgba(255, 255, 255, 0.18),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.6);
+    }
+    .remote-body.sakura-edition {
+      background: linear-gradient(165deg, #32192B 0%, #110A16 55%, #241222 100%);
+      border-color: rgba(244, 143, 177, 0.35);
+    }
+    .rc-btn {
+      background: linear-gradient(180deg, #27324A 0%, #151C2C 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .rc-btn:hover { background: linear-gradient(180deg, #33415F 0%, #1C253A 100%); border-color: rgba(229, 184, 92, 0.45); }
+    .rc-btn:active { transform: translateY(1.5px) scale(0.96); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { height: 7px; width: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: rgba(229, 184, 92, 0.42); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(244, 143, 177, 0.65); }
+
+    .channel-chip {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .channel-chip:hover { transform: translateY(-3px); }
+    .channel-chip.active {
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 22px rgba(229, 184, 92, 0.35);
+      background: linear-gradient(135deg, rgba(229, 184, 92, 0.22), rgba(244, 143, 177, 0.16)) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 antialiased selection:bg-pink-400/30 selection:text-white">
+  <!-- Studio Backdrop & Sakura Layer -->
+  <div id="studioBackdrop" class="studio-backdrop" style="background-image: url('/assets/studio-bg.jpg');"></div>
+  <div class="studio-vignette"></div>
+  <div id="sakuraContainer" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden">
+    <div id="toastInner" class="glass-panel px-5 py-2.5 rounded-full text-sm font-bold text-amber-200 border border-amber-400/40 flex items-center gap-2 shadow-2xl">
+      <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- ==================== 1. CINEMATIC SPLASH SCREEN ==================== -->
+  <section id="splashView" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-[#050814]/92 backdrop-blur-md">
+    <div class="relative max-w-2xl w-full flex flex-col items-center">
+      <!-- Animated Glowing Aura Around Official Logo -->
+      <div class="relative mb-6 flex items-center justify-center">
+        <div class="aura-spin absolute -inset-4 rounded-3xl bg-gradient-to-tr from-pink-500/35 via-amber-400/35 to-red-500/35 blur-2xl"></div>
+        <div class="relative p-2.5 rounded-3xl bg-gradient-to-br from-amber-300/40 via-pink-400/30 to-slate-900/80 border border-amber-300/40 shadow-2xl">
+          <img id="splashLogoImg" src="/assets/official-logo.jpeg" alt="Fawzy Fayaz Mirai TV Official Logo" class="w-56 sm:w-72 h-auto rounded-2xl object-contain block" />
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/10 border border-pink-300/30 text-xs font-bold text-pink-200 mb-3 tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span>منصة التلفزيون المدرسي التربوي التفاعلي • فلسفة التوكاتسو</span>
+      </div>
+
+      <h1 id="splashTitleEn" class="text-3xl sm:text-5xl font-black tracking-tight bg-gradient-to-l from-amber-200 via-white to-pink-200 bg-clip-text text-transparent mb-1">
+        Fawzy Fayaz Mirai TV
+      </h1>
+      <p id="splashTitleAr" class="text-lg sm:text-xl font-bold text-amber-300 mb-2">فوزي فياز ميراي تي ڤي</p>
+      <p id="splashSlogan" class="text-base sm:text-lg text-slate-200/90 max-w-xl mb-5 leading-relaxed">
+        «كل فصل حكاية.. وكل حلقة إبداع.. ومستقبل نصنعه معًا».
+      </p>
+
+      <button id="btnPowerOnTV" type="button" class="group relative inline-flex items-center gap-3 px-9 py-4 rounded-2xl font-extrabold text-lg text-slate-950 bg-gradient-to-l from-amber-300 via-amber-400 to-pink-300 hover:from-amber-200 hover:to-pink-200 shadow-[0_0_40px_rgba(229,184,92,0.45)] transition-all hover:scale-[1.03] active:scale-[0.98] cursor-pointer">
+        <i data-lucide="tv-2" class="w-6 h-6"></i>
+        <span>تشغيل التلفزيون</span>
+        <i data-lucide="play" class="w-5 h-5 fill-slate-950"></i>
+      </button>
+
+      <p class="mt-5 text-xs text-slate-400">
+        استخدم الريموت الافتراضي أو أسهم لوحة المفاتيح والأرقام (0–9) للتنقل الفوري بين القنوات
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 2. MAIN SMART TV VIEWER EXPERIENCE ==================== -->
+  <div id="tvMainView" class="hidden min-h-screen flex flex-col">
+    <!-- Minimal Smart TV Studio Top Header (NO Admin button here) -->
+    <header class="sticky top-0 z-30 border-b border-white/10 bg-[#070B19]/80 backdrop-blur-xl">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="headerLogoImg" src="/assets/official-logo.jpeg" alt="MIRAI TV" class="h-10 w-auto rounded-lg border border-amber-300/35 object-contain shrink-0" />
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span id="headerShortName" class="font-black text-base sm:text-lg tracking-wide text-amber-300">MIRAI TV</span>
+              <span class="hidden md:inline text-xs text-slate-300 truncate" id="headerArName">فوزي فياز ميراي تي ڤي</span>
+            </div>
+            <p id="headerSlogan" class="hidden sm:block text-[11px] text-pink-200/80 truncate">كل فصل حكاية.. وكل حلقة إبداع.. ومستقبل نصنعه معًا.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Cairo Clock -->
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span id="cairoClockHeader" class="font-bold tabular-nums">--:--</span>
+            <span class="text-slate-400 text-[10px]">القاهرة</span>
+          </div>
+
+          <button id="btnOpenSearch" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/8 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-bold transition cursor-pointer" title="البحث والأرشيف">
+            <i data-lucide="search" class="w-4 h-4 text-pink-300"></i>
+            <span class="hidden sm:inline">البحث والأرشيف</span>
+          </button>
+
+          <button id="btnOpenGuideTop" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/8 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-bold transition cursor-pointer" title="دليل البرامج EPG">
+            <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-300"></i>
+            <span class="hidden sm:inline">دليل البرامج</span>
+          </button>
+
+          <button id="btnToggleMotion" type="button" class="p-2 rounded-xl bg-white/8 hover:bg-white/15 border border-white/10 text-slate-200 transition cursor-pointer" title="تقليل المؤثرات الحركية">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Mobile Remote Toggle -->
+          <button id="btnMobileRemote" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-l from-amber-400 to-pink-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+            <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+            <span>الريموت</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Studio Stage: Extra-Large Responsive 16:9 Smart TV + Sleek Remote -->
+    <main class="flex-1 max-w-[1680px] w-full mx-auto px-1.5 sm:px-4 lg:px-5 py-2.5 sm:py-4 space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 items-start">
+        <!-- SMART TV MAIN SCREEN (10 cols on desktop, full width on mobile/tablet/iPhone) -->
+        <div class="lg:col-span-10 flex flex-col">
+          <div class="flex justify-center">
+            <div class="tv-tally-bar">
+              <span class="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_10px_#EF4444]"></span>
+              <span>MIRAI BROADCAST STUDIO • 4K CINEMA</span>
+              <span class="text-pink-300">✦</span>
+              <span>EGYPT × JAPAN</span>
+            </div>
+          </div>
+          <div id="tvFrameOuter" class="tv-frame-3d">
+            <div id="tvScreenWrap" class="tv-screen-wrap">
+              <!-- Channel Switch Static Flash -->
+              <div id="tvStaticOverlay" class="tv-static-overlay"></div>
+
+              <!-- Standby Screen (Shown when POWER OFF) -->
+              <div id="tvStandbyLayer" class="hidden absolute inset-0 z-40 bg-[#03050B] flex flex-col items-center justify-center text-center p-6">
+                <img id="standbyLogoImg" src="/assets/official-logo.jpeg" alt="MIRAI TV" class="w-28 h-auto rounded-xl opacity-35 mb-4 grayscale" />
+                <p class="text-slate-400 text-sm font-bold mb-3">التلفزيون في وضع الاستعداد</p>
+                <button id="btnWakeTV" type="button" class="px-5 py-2 rounded-xl bg-red-600/90 hover:bg-red-500 text-white text-xs font-bold flex items-center gap-2 cursor-pointer">
+                  <i data-lucide="power" class="w-4 h-4"></i>
+                  <span>إعادة التشغيل (POWER)</span>
+                </button>
+              </div>
+
+              <!-- Active TV Screen Content -->
+              <div class="tv-screen-content">
+                <!-- Video / Broadcast Canvas Area -->
+                <div id="playerStage" class="absolute inset-0 bg-black flex items-center justify-center">
+                  <!-- Real HTML5 Video -->
+                  <video id="html5Video" class="hidden absolute inset-0 w-full h-full max-w-full max-h-full object-contain bg-black" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" disablepictureinpicture controlslist="nodownload" preload="auto"></video>
+                  <button id="btnTapToPlayVideo" type="button" class="hidden absolute z-25 px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow-2xl flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="play" class="w-5 h-5 fill-slate-950"></i>
+                    <span>اضغط لتشغيل الفيديو بالصوت</span>
+                  </button>
+                  <!-- Real YouTube / Vimeo Embed -->
+                  <iframe id="embedIframe" class="hidden w-full h-full border-0" allow="autoplay; fullscreen; picture-in-picture"></iframe>
+                  <!-- Interactive Broadcast Studio Player (for Demo Episodes & Live Waiting Room) -->
+                  <div id="broadcastCanvasStage" class="w-full h-full relative flex flex-col items-center justify-center overflow-hidden">
+                    <canvas id="studioCanvas" class="absolute inset-0 w-full h-full"></canvas>
+                    <!-- Center Broadcast Graphic -->
+                    <div id="broadcastCenterInfo" class="relative z-10 text-center px-6 max-w-2xl">
+                      <div id="broadcastBadgeRow" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 border border-amber-300/40 text-xs font-bold text-amber-200 mb-3">
+                        <span id="broadcastModeLabel">بث تعليمي مسجل</span>
+                      </div>
+                      <h2 id="broadcastEpTitle" class="text-xl sm:text-3xl font-black text-white drop-shadow-lg mb-2 leading-snug"></h2>
+                      <p id="broadcastProgMeta" class="text-xs sm:text-sm text-pink-200/95 font-semibold mb-4"></p>
+                      <!-- Live Countdown / Waiting Box (Only shown on CH 10 when scheduled or offline) -->
+                      <div id="liveCountdownBox" class="hidden mx-auto max-w-md glass-panel rounded-2xl p-4 border border-red-400/40">
+                        <p id="liveWaitHeadline" class="text-sm font-extrabold text-amber-300 mb-1">ترقبوا البث القادم</p>
+                        <p id="liveWaitSub" class="text-xs text-slate-300 mb-3"></p>
+                        <div id="liveCountdownTimer" class="text-2xl sm:text-3xl font-black tabular-nums text-white tracking-wider">00:00:00</div>
+                      </div>
+                      <!-- Error Fallback Box -->
+                      <div id="videoErrorBox" class="hidden mx-auto max-w-md glass-panel rounded-2xl p-4 border border-red-500/50 text-red-200 text-xs sm:text-sm font-bold"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Intro / Interstitial Full Overlay -->
+                <div id="introOverlay" class="hidden absolute inset-0 z-30 bg-[#060916]/95 flex flex-col items-center justify-center text-center p-6">
+                  <div class="aura-spin w-28 h-28 rounded-full bg-gradient-to-tr from-amber-400/40 to-pink-400/40 blur-2xl absolute"></div>
+                  <img id="introLogoImg" src="/assets/official-logo.jpeg" alt="Intro Logo" class="relative w-36 sm:w-48 h-auto rounded-2xl border border-amber-300/40 shadow-2xl mb-4" />
+                  <span id="introTypeBadge" class="relative px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold mb-2">مقدمة القناة</span>
+                  <h3 id="introTitleText" class="relative text-xl sm:text-2xl font-black text-white mb-2"></h3>
+                  <p id="introCaptionText" class="relative text-xs sm:text-sm text-pink-200 max-w-lg mb-5"></p>
+                  <button id="btnSkipIntro" type="button" class="relative px-5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold flex items-center gap-2 cursor-pointer">
+                    <span>تخطي المقدمة</span>
+                    <i data-lucide="skip-forward" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <!-- Top OSD Bar inside TV Screen -->
+                <div class="absolute top-0 inset-x-0 z-20 p-3 sm:p-4 bg-gradient-to-b from-black/80 via-black/35 to-transparent flex items-start justify-between gap-2 pointer-events-none">
+                  <!-- Right side (RTL start): Channel & Episode Info -->
+                  <div class="flex items-center gap-2.5 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 max-w-[70%]">
+                    <span id="osdChNum" class="px-2 py-0.5 rounded-lg text-xs font-black bg-amber-400 text-slate-950 shrink-0">CH 01</span>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span id="osdChName" class="text-xs sm:text-sm font-extrabold text-white truncate">حكاية فصل</span>
+                        <span id="osdLiveBadge" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-black tracking-wider">
+                          <span class="live-pulse w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                          LIVE
+                        </span>
+                      </div>
+                      <p id="osdSubMeta" class="text-[10px] sm:text-[11px] text-slate-300 truncate"></p>
+                    </div>
+                  </div>
+
+                  <!-- Left side (RTL end): Official Channel Logo Watermark + Clock -->
+                  <div class="flex items-center gap-2 shrink-0">
+                    <div class="hidden sm:flex flex-col items-end bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[10px] leading-tight">
+                      <span id="osdClock" class="font-extrabold text-amber-300 tabular-nums">--:--</span>
+                      <span id="osdDate" class="text-slate-300">--/--/----</span>
+                    </div>
+                    <img id="osdLogoWatermark" src="/assets/official-logo.jpeg" alt="Logo" class="h-9 sm:h-11 w-auto rounded-lg border border-white/20 shadow-lg opacity-95" />
+                  </div>
+                </div>
+
+                <!-- Channel Switch / Digit Entry Banner OSD -->
+                <div id="channelBannerOSD" class="hidden absolute top-16 right-4 z-30 glass-panel px-4 py-2.5 rounded-2xl border border-amber-400/50 flex items-center gap-3 pointer-events-none">
+                  <div id="bannerChBadge" class="text-2xl font-black text-amber-300 tabular-nums">01</div>
+                  <div>
+                    <div id="bannerChTitle" class="text-sm font-extrabold text-white">حكاية فصل</div>
+                    <div id="bannerChSub" class="text-[11px] text-pink-200">جاري الضبط...</div>
+                  </div>
+                </div>
+
+                <!-- Volume OSD Bar -->
+                <div id="volumeOSD" class="hidden absolute top-1/2 left-5 -translate-y-1/2 z-30 glass-panel px-3 py-3 rounded-2xl flex flex-col items-center gap-2 pointer-events-none">
+                  <i id="volumeOSDIcon" data-lucide="volume-2" class="w-4 h-4 text-amber-300"></i>
+                  <div class="w-2 h-24 rounded-full bg-white/15 overflow-hidden flex flex-col justify-end">
+                    <div id="volumeOSDFill" class="w-full bg-gradient-to-t from-amber-400 to-pink-400 transition-all" style="height: 80%;"></div>
+                  </div>
+                  <span id="volumeOSDText" class="text-[10px] font-bold tabular-nums">80%</span>
+                </div>
+
+                <!-- Slim Bottom Video Player Control Bar -->
+                <div class="absolute bottom-0 inset-x-0 z-20 h-[36px] sm:h-[40px] px-2.5 sm:px-3 bg-gradient-to-t from-black/90 via-black/75 to-transparent flex items-center justify-between gap-1.5 sm:gap-2 text-xs">
+                  <div class="flex items-center gap-1.5">
+                    <button id="btnCtrlPlayPause" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white cursor-pointer" title="تشغيل / إيقاف مؤقت">
+                      <i id="ctrlPlayIcon" data-lucide="pause" class="w-4 h-4"></i>
+                    </button>
+                    <button id="btnCtrlMute" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white cursor-pointer" title="كتم الصوت">
+                      <i id="ctrlMuteIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+                    </button>
+                    <input id="ctrlVolumeSlider" type="range" min="0" max="100" value="80" class="w-16 sm:w-20 accent-amber-400 cursor-pointer" aria-label="مستوى الصوت" />
+                    <span id="ctrlTimeDisplay" class="text-[11px] text-slate-300 tabular-nums hidden sm:inline mr-1">00:00 / 04:00</span>
+                  </div>
+
+                  <!-- Progress Scrubber -->
+                  <div class="flex-1 mx-2 flex items-center">
+                    <input id="ctrlProgress" type="range" min="0" max="100" value="0" class="w-full h-1.5 accent-pink-400 cursor-pointer" aria-label="شريط تقدم الحلقة" />
+                  </div>
+
+                  <div class="flex items-center gap-1.5">
+                    <select id="ctrlQuality" class="bg-white/10 border border-white/15 rounded-lg px-1.5 py-1 text-[11px] text-slate-100 cursor-pointer" aria-label="جودة العرض">
+                      <option value="auto" class="bg-slate-900">تلقائي HD</option>
+                      <option value="1080p" class="bg-slate-900">1080p</option>
+                      <option value="720p" class="bg-slate-900">720p</option>
+                      <option value="480p" class="bg-slate-900">480p</option>
+                    </select>
+                    <button id="btnCtrlFit" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-pink-200 cursor-pointer" title="تبديل عرض الفيديو (احتواء كامل داخل الشاشة / ملء الإطار)">
+                      <i data-lucide="scan" class="w-4 h-4"></i>
+                    </button>
+                    <button id="btnCtrlInfo" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-amber-300 cursor-pointer" title="إظهار / إخفاء المعلومات التربوية">
+                      <i data-lucide="info" class="w-4 h-4"></i>
+                    </button>
+                    <button id="btnCtrlFullscreen" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white cursor-pointer" title="ملء الشاشة">
+                      <i data-lucide="maximize" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slim Educational Arabic Scrolling Ticker (Docked at very bottom below video — never covers screen!) -->
+            <div id="tvTickerBar" class="mt-1.5 rounded-lg flex items-center border border-amber-400/30 overflow-hidden h-[26px] sm:h-[28px]" style="background: rgba(7, 11, 25, 0.94); color: #FFF8F0;">
+              <div class="shrink-0 px-2 h-full bg-gradient-to-l from-red-700 to-red-600 text-white text-[10px] font-black flex items-center gap-1 z-10">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                <span>توكاتسو</span>
+              </div>
+              <div class="flex-1 overflow-hidden h-full flex items-center relative">
+                <div id="tvTickerTrack" class="ticker-track font-bold leading-none" style="font-size: 12px; --ticker-speed: 28s;"></div>
+              </div>
+              <button id="btnPauseTicker" type="button" class="shrink-0 px-2 h-full bg-black/50 hover:bg-black/75 text-amber-300 text-[10px] font-bold border-r border-white/10 cursor-pointer z-10 flex items-center" title="إيقاف / تشغيل حركة الشريط">
+                <i id="tickerPauseIcon" data-lucide="pause" class="w-3 h-3"></i>
+              </button>
+            </div>
+
+            <!-- TV Bezel Bottom Chin & Status LED -->
+            <div class="mt-1.5 px-2 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-400">
+              <div class="flex items-center gap-2">
+                <span id="tvPowerLED" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34D399]"></span>
+                <span id="tvStatusLabel" class="font-bold text-slate-300">ON AIR • MIRAI SMART TV 4K</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span id="tvEpisodeDemoTag" class="px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-200 text-[10px] font-bold">محتوى تجريبي قابل للتعديل</span>
+                <span class="hidden sm:inline text-slate-500">16:9 CINEMA STUDIO</span>
+              </div>
+            </div>
+          </div>
+          <div class="tv-stand"></div>
+        </div>
+
+        <!-- REALISTIC VIRTUAL REMOTE CONTROL (2 cols compact on desktop, slide-over on mobile/tablet) -->
+        <aside id="remoteDrawer" class="hidden lg:block lg:col-span-2 fixed lg:static inset-y-0 left-0 z-40 w-68 lg:w-full p-3 lg:p-0 bg-[#060916]/95 lg:bg-transparent overflow-y-auto">
+          <div id="remoteBodyEl" class="remote-body p-3 flex flex-col gap-2.5 max-w-[240px] mx-auto">
+            <!-- Remote Top Bar: IR LED + POWER + Close Mobile -->
+            <div class="flex items-center justify-between">
+              <button id="rcPower" type="button" class="w-10 h-10 rounded-full bg-gradient-to-b from-red-500 to-red-700 hover:from-red-400 hover:to-red-600 text-white flex items-center justify-center shadow-[0_0_15px_rgba(239,68,68,0.5)] cursor-pointer active:scale-95" title="تشغيل / إغلاق التلفزيون">
+                <i data-lucide="power" class="w-5 h-5"></i>
+              </button>
+              <div class="text-center">
+                <div class="text-[10px] font-black tracking-widest text-amber-300">MIRAI REMOTE</div>
+                <div id="rcIRLed" class="w-2 h-2 rounded-full bg-slate-600 mx-auto mt-1 transition-colors"></div>
+              </div>
+              <button id="rcMute" type="button" class="rc-btn w-10 h-10 rounded-full flex items-center justify-center text-slate-200" title="كتم الصوت">
+                <i data-lucide="volume-x" class="w-4 h-4"></i>
+              </button>
+              <button id="btnCloseMobileRemote" type="button" class="lg:hidden p-1.5 rounded-lg bg-white/10 text-slate-200 cursor-pointer" title="إغلاق الريموت">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Numeric Keypad 0-9 -->
+            <div class="grid grid-cols-3 gap-2" dir="ltr">
+              <button type="button" data-digit="1" class="rc-btn rc-digit py-2 rounded-xl font-black text-sm text-white">1</button>
+              <button type="button" data-digit="2" class="rc-btn rc-digit py-2 rounded-xl font-black text-sm text-white">2</button>
+              <button type="button" data-digit="3" class="rc-btn rc-digit py-2 rounded-xl font-black text-sm text-white">3</button>
+              <button type="button" data-digit="4" class="rc-btn rc-digit py-2 rounded-xl font-black text-sm text-white">4</button>
+              <button type="button" data-digit="5" class="rc-btn rc-digit py-2 rounded-xl font-black text-sm text-white">5</button>
+              <button type="button" data-digit="6" class="rc-btn rc-digit py-2 rounded-xl font-black text-sm text-white">6</button>
+              <button type="button" data-digit="7" class="rc-btn rc-digit py-2 rounded-xl font-black text-sm text-white">7</button>
+              <button type="button" data-digit="8" class="rc-btn rc-digit py-2 rounded-xl font-black text-sm text-white">8</button>
+              <button type="button" data-digit="9" class="rc-btn rc-digit py-2 rounded-xl font-black text-sm text-white">9</button>
+              <button id="rcBack" type="button" class="rc-btn py-2 rounded-xl text-[11px] font-bold text-pink-200 flex items-center justify-center gap-1" title="الرجوع">
+                <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>BACK
+              </button>
+              <button type="button" data-digit="0" class="rc-btn rc-digit py-2 rounded-xl font-black text-sm text-white">0</button>
+              <button id="rcHome" type="button" class="rc-btn py-2 rounded-xl text-[11px] font-bold text-amber-200 flex items-center justify-center gap-1" title="الشاشة الرئيسية">
+                <i data-lucide="home" class="w-3.5 h-3.5"></i>HOME
+              </button>
+            </div>
+
+            <!-- VOL & CH Rockers -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-black/35 rounded-2xl p-1.5 border border-white/8 flex flex-col items-center gap-1">
+                <button id="rcVolUp" type="button" class="rc-btn w-full py-2 rounded-xl text-xs font-black text-white">VOL +</button>
+                <span class="text-[10px] text-slate-400 font-bold">الصوت</span>
+                <button id="rcVolDown" type="button" class="rc-btn w-full py-2 rounded-xl text-xs font-black text-white">VOL -</button>
+              </div>
+              <div class="bg-black/35 rounded-2xl p-1.5 border border-white/8 flex flex-col items-center gap-1">
+                <button id="rcChUp" type="button" class="rc-btn w-full py-2 rounded-xl text-xs font-black text-amber-300">CH +</button>
+                <span class="text-[10px] text-slate-400 font-bold">القناة</span>
+                <button id="rcChDown" type="button" class="rc-btn w-full py-2 rounded-xl text-xs font-black text-amber-300">CH -</button>
+              </div>
+            </div>
+
+            <!-- PLAY / PAUSE Controls -->
+            <div class="grid grid-cols-2 gap-2">
+              <button id="rcPlay" type="button" class="rc-btn py-2.5 rounded-xl text-xs font-extrabold text-emerald-300 flex items-center justify-center gap-1.5">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i><span>PLAY</span>
+              </button>
+              <button id="rcPause" type="button" class="rc-btn py-2.5 rounded-xl text-xs font-extrabold text-amber-200 flex items-center justify-center gap-1.5">
+                <i data-lucide="pause" class="w-3.5 h-3.5"></i><span>PAUSE</span>
+              </button>
+            </div>
+
+            <!-- INFO / GUIDE / FULL SCREEN -->
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="rcInfo" type="button" class="rc-btn py-2 rounded-xl text-[10px] font-extrabold text-sky-200 flex flex-col items-center gap-0.5">
+                <i data-lucide="info" class="w-3.5 h-3.5"></i><span>INFO</span>
+              </button>
+              <button id="rcGuide" type="button" class="rc-btn py-2 rounded-xl text-[10px] font-extrabold text-amber-200 flex flex-col items-center gap-0.5">
+                <i data-lucide="list-video" class="w-3.5 h-3.5"></i><span>GUIDE</span>
+              </button>
+              <button id="rcFull" type="button" class="rc-btn py-2 rounded-xl text-[10px] font-extrabold text-pink-200 flex flex-col items-center gap-0.5">
+                <i data-lucide="maximize" class="w-3.5 h-3.5"></i><span>FULL</span>
+              </button>
+            </div>
+
+            <!-- Quick Intro / Interstitial Demo Trigger -->
+            <button id="rcReplayIntro" type="button" class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-slate-300 flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="clapperboard" class="w-3.5 h-3.5 text-pink-300"></i>
+              <span>تشغيل تسلسل المقدمة والفاصل</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE HORIZONTAL CHANNEL STRIP (12+ Channels) -->
+      <section aria-label="شريط القنوات التلفزيونية" class="glass-panel rounded-2xl p-3">
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <div class="flex items-center gap-2">
+            <i data-lucide="tv" class="w-4 h-4 text-amber-300"></i>
+            <h2 class="text-sm font-extrabold text-white">قنوات فوزي فياز ميراي تي ڤي</h2>
+            <span id="channelCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-amber-200 font-bold">12 قناة</span>
+          </div>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">اختر القناة مباشرة أو اكتب رقمها من الريموت</span>
+        </div>
+        <div id="channelStrip" class="flex items-stretch gap-2.5 overflow-x-auto pb-2"></div>
+      </section>
+
+      <!-- DYNAMIC EDUCATIONAL TOKKATSU CARD BELOW TV -->
+      <section id="educationalCardSection" class="glass-panel rounded-3xl p-5 sm:p-6 border border-amber-300/20">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-white/10">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="cardProgBadge" class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold"></span>
+              <span id="cardEpBadge" class="px-3 py-1 rounded-full bg-pink-400/20 border border-pink-300/40 text-pink-200 text-xs font-extrabold"></span>
+              <span id="cardClassBadge" class="px-3 py-1 rounded-full bg-sky-400/15 border border-sky-300/30 text-sky-200 text-xs font-bold"></span>
+              <span id="cardDemoBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[11px] font-bold">محتوى تجريبي</span>
+            </div>
+            <h3 id="cardActivityTitle" class="text-xl sm:text-2xl font-black text-white pt-1"></h3>
+            <p id="cardPresenterLine" class="text-xs sm:text-sm text-slate-300"></p>
+          </div>
+
+          <!-- Viewer Actions: Favorites, Share, Episode Selector -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="channelEpisodeSelect" class="bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-slate-100 cursor-pointer" aria-label="اختر الحلقة"></select>
+            <button id="btnFavEpisode" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/8 hover:bg-pink-500/20 border border-white/15 text-xs font-bold transition cursor-pointer">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+              <span id="favBtnLabel">المفضلة</span>
+            </button>
+            <button id="btnShareEpisode" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/8 hover:bg-amber-500/20 border border-white/15 text-xs font-bold transition cursor-pointer">
+              <i data-lucide="share-2" class="w-4 h-4 text-amber-300"></i>
+              <span>مشاركة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Educational Content Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+          <!-- Objective & Tokkatsu Philosophy -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <div>
+              <div class="flex items-center gap-2 text-amber-300 text-xs font-extrabold mb-1">
+                <i data-lucide="target" class="w-4 h-4"></i>
+                <span>هدف الحلقة التربوي</span>
+              </div>
+              <p id="cardObjective" class="text-sm text-slate-100 leading-relaxed font-semibold"></p>
+            </div>
+            <div class="pt-3 border-t border-white/10">
+              <div class="flex items-center gap-2 text-pink-300 text-xs font-extrabold mb-1">
+                <i data-lucide="flower-2" class="w-4 h-4"></i>
+                <span>فلسفة التوكاتسو المرتبطة</span>
+                <span id="cardTokkatsuCat" class="px-2 py-0.5 rounded-md bg-pink-500/20 text-pink-200 text-[10px]"></span>
+              </div>
+              <p id="cardTokkatsuText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Targeted vs. Observed Skills (Strict Distinction!) -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <div>
+              <div class="flex items-center gap-2 text-amber-300 text-xs font-extrabold mb-2">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+                <span>المهارات المستهدف تنميتها</span>
+              </div>
+              <div id="cardTargetedSkills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="pt-3 border-t border-white/10">
+              <div class="flex items-center gap-2 text-emerald-300 text-xs font-extrabold mb-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>المهارات المثبت تحققها بالملاحظة الفعلية</span>
+              </div>
+              <div id="cardObservedSkills" class="flex flex-wrap gap-1.5"></div>
+              <p class="text-[10px] text-slate-400 mt-1.5">* يتم التمييز بدقة بين الأثر المستهدف وما ثبت تحققه بالملاحظة الصفية الفعلية.</p>
+            </div>
+          </div>
+
+          <!-- Values + Observed Impact & Indicators -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <div>
+              <div class="flex items-center gap-2 text-purple-300 text-xs font-extrabold mb-2">
+                <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                <span>القيم والسلوكيات المستهدفة</span>
+              </div>
+              <div id="cardValues" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="pt-3 border-t border-white/10 space-y-2">
+              <div>
+                <span class="text-[11px] font-extrabold text-sky-300 block mb-0.5">ما تم تنميته والأثر التربوي الملاحظ:</span>
+                <p id="cardImpact" class="text-xs text-slate-200 leading-relaxed"></p>
+              </div>
+              <div>
+                <span class="text-[11px] font-extrabold text-emerald-300 block mb-0.5">مؤشرات تحقق الأثر التربوي:</span>
+                <p id="cardIndicators" class="text-xs text-slate-300 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#050814]/85 py-3 px-4 text-center text-xs text-slate-400">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+        <span>© 2026 Fawzy Fayaz Mirai TV — فوزي فياز ميراي تي ڤي</span>
+        <span class="text-pink-200/75">«كل فصل حكاية.. وكل حلقة إبداع.. ومستقبل نصنعه معًا»</span>
+        <span class="text-[11px] text-slate-500">البث التربوي الرسمي • المدارس المصرية اليابانية</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== 3. EPG PROGRAM GUIDE MODAL ==================== -->
+  <div id="epgModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-amber-300/30">
+      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-amber-300 flex items-center gap-2">
+            <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+            <span>دليل البرامج التلفزيوني (EPG)</span>
+          </h3>
+          <p class="text-xs text-slate-300">التوقيت المعتمد: القاهرة (Africa/Cairo)</p>
+        </div>
+        <button id="btnCloseEPG" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="px-4 sm:px-5 pt-3 flex items-center gap-2 border-b border-white/10 pb-3">
+        <button type="button" data-epg-tab="today" class="epg-tab-btn px-4 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 cursor-pointer">برامج اليوم</button>
+        <button type="button" data-epg-tab="tomorrow" class="epg-tab-btn px-4 py-1.5 rounded-xl text-xs font-extrabold bg-white/10 text-slate-200 cursor-pointer">برامج الغد</button>
+        <button type="button" data-epg-tab="week" class="epg-tab-btn px-4 py-1.5 rounded-xl text-xs font-extrabold bg-white/10 text-slate-200 cursor-pointer">جدول الأسبوع</button>
+      </div>
+      <div id="epgList" class="p-4 sm:p-5 overflow-y-auto space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. SEARCH & ARCHIVE MODAL ==================== -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel rounded-3xl max-w-5xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-pink-300/30">
+      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-3">
+        <h3 class="text-lg sm:text-xl font-black text-pink-300 flex items-center gap-2">
+          <i data-lucide="search" class="w-5 h-5"></i>
+          <span>البحث المتقدم وأرشيف الحلقات</span>
+        </h3>
+        <button id="btnCloseSearch" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-4 border-b border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 bg-black/25">
+        <input id="srchQuery" type="text" placeholder="ابحث بعنوان الحلقة، الفصل، المذيع، الرقم..." class="lg:col-span-2 bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+        <select id="srchChannel" class="bg-slate-900/90 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white"></select>
+        <select id="srchTokkatsu" class="bg-slate-900/90 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white"></select>
+        <select id="srchSkill" class="bg-slate-900/90 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white"></select>
+      </div>
+      <div class="px-4 py-2 flex items-center justify-between bg-black/15 text-xs">
+        <span id="srchResultCount" class="text-slate-300 font-bold"></span>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer text-pink-200 font-bold">
+          <input id="srchFavOnly" type="checkbox" class="accent-pink-400" />
+          <span>عرض المفضلة فقط</span>
+        </label>
+      </div>
+      <div id="searchResultsList" class="p-4 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. SECRET ADMIN LOGIN (/admin/login) ==================== -->
+  <section id="adminLoginView" class="hidden fixed inset-0 z-[70] bg-[#040711]/96 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-8 border border-amber-400/35">
+      <div class="flex flex-col items-center text-center mb-6">
+        <img id="adminLoginLogoImg" src="" alt="MIRAI TV" class="w-28 h-auto rounded-2xl border border-amber-300/40 mb-3" />
+        <span class="px-3 py-0.5 rounded-full bg-red-600/25 border border-red-400/40 text-red-200 text-[11px] font-black mb-2">RESTRICTED ACCESS • /admin/login</span>
+        <h2 class="text-xl font-black text-white">MIRAI TV — Broadcast Control Room</h2>
+        <p class="text-xs text-slate-300 mt-1">بوابة دخول غرفة التحكم والإخراج التلفزيوني</p>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">اسم المستخدم</label>
+          <input id="loginUsername" type="text" required placeholder="أدخل اسم المستخدم الإداري" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">كلمة المرور</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div id="previewRoleBox" class="p-3.5 rounded-xl bg-amber-400/10 border border-amber-400/35 text-xs space-y-1.5">
+          <div class="flex items-center gap-1.5 text-amber-300 font-black">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span>وضع المبرمج والمالك الحصري (Sole Developer Mode)</span>
+          </div>
+          <p class="text-slate-200/90 leading-relaxed">
+            التعديل والإضافة مقصوران حصرًا على حسابك كـ <strong>Super Admin</strong>. لا توجد أي كلمة مرور محفوظة في الكود الأمامي، وعند النشر يتم التحقق من قاعدة البيانات على الخادم فقط.
+          </p>
+        </div>
+        <div id="loginErrorMsg" class="hidden text-xs font-bold text-red-300 bg-red-950/60 border border-red-500/40 rounded-xl p-2.5"></div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-l from-amber-400 to-pink-400 text-slate-950 font-black text-sm hover:opacity-95 cursor-pointer">
+            دخول غرفة التحكم
+          </button>
+          <button id="btnCancelAdminLogin" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200 cursor-pointer">
+            عودة للتلفزيون
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 6. BROADCAST CONTROL ROOM (ADMIN DASHBOARD) ==================== -->
+  <section id="adminRoomView" class="hidden min-h-screen bg-[#060915] text-slate-100 flex flex-col">
+    <!-- Control Room Top Bar -->
+    <header class="sticky top-0 z-30 bg-[#0B1124]/95 backdrop-blur-xl border-b border-amber-400/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_12px_#EF4444]"></span>
+        <div>
+          <h1 class="text-base sm:text-lg font-black text-amber-300 tracking-wide">MIRAI TV — Broadcast Control Room</h1>
+          <p id="adminUserMeta" class="text-[11px] text-slate-300"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnBackToViewer" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="tv" class="w-4 h-4"></i>
+          <span>معاينة شاشة المشاهد</span>
+        </button>
+        <button id="btnAdminLogout" type="button" class="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-200 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="flex-1 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 p-4">
+      <!-- Control Room Sidebar Navigation -->
+      <nav class="lg:col-span-3 glass-panel rounded-2xl p-3 space-y-1.5 h-fit">
+        <button type="button" data-admin-tab="dashboard" class="admin-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية والإحصائيات</span>
+        </button>
+        <button type="button" data-admin-tab="channels" class="admin-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-bold hover:bg-white/10 text-slate-200 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="tv-2" class="w-4 h-4"></i><span>إدارة القنوات</span>
+        </button>
+        <button type="button" data-admin-tab="episodes" class="admin-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-bold hover:bg-white/10 text-slate-200 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="film" class="w-4 h-4"></i><span>البرامج والحلقات والتوكاتسو</span>
+        </button>
+        <button type="button" data-admin-tab="ticker" class="admin-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-bold hover:bg-white/10 text-slate-200 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="scroll-text" class="w-4 h-4"></i><span>إدارة الشريط المتحرك</span>
+        </button>
+        <button type="button" data-admin-tab="live" class="admin-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-bold hover:bg-white/10 text-slate-200 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="radio" class="w-4 h-4"></i><span>إدارة البث المباشر</span>
+        </button>
+        <button type="button" data-admin-tab="intros" class="admin-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-bold hover:bg-white/10 text-slate-200 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="clapperboard" class="w-4 h-4"></i><span>المقدمات والفواصل التلفزيونية</span>
+        </button>
+        <button type="button" data-admin-tab="identity" class="admin-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-bold hover:bg-white/10 text-slate-200 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="palette" class="w-4 h-4"></i><span>إدارة الهوية البصرية</span>
+        </button>
+        <button type="button" data-admin-tab="governance" class="admin-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-bold hover:bg-white/10 text-slate-200 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="shield-check" class="w-4 h-4"></i><span>التوكاتسو والصلاحيات والنسخ الاحتياطي</span>
+        </button>
+      </nav>
+
+      <!-- Control Room Dynamic Content Pane -->
+      <div id="adminTabContent" class="lg:col-span-9 glass-panel rounded-2xl p-4 sm:p-6 overflow-x-auto"></div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== INITIAL SEED DATA (12 Channels + Tokkatsu Episodes) ====================
+      const DEFAULT_LOGO = '/assets/official-logo.jpeg';
+      const DEFAULT_BG = '/assets/studio-bg.jpg';
+
+      const INITIAL_STATE = {
+        liveBackend: window.location.protocol.startsWith('http'),
+        authToken: null,
+        currentUser: null,
+        poweredOn: true,
+        isPlaying: true,
+        isMuted: false,
+        volume: 80,
+        tickerPaused: false,
+        infoVisible: true,
+        reducedMotion: false,
+        activeChannelId: 2,
+        previousChannelId: 1,
+        activeEpisodeId: 2,
+        currentTimeSec: 0,
+        digitBuffer: '',
+        digitTimer: null,
+        epgTab: 'today',
+        adminTab: 'dashboard',
+        favorites: [],
+        watchHistory: {},
+        auditLogs: [
+          { time: 'اليوم 15:00', user: 'system', action: 'تهيئة قاعدة البيانات والقنوات الـ 12 التجريبية' }
+        ],
+        settings: {
+          tv_name_ar: 'فوزي فياز ميراي تي ڤي',
+          tv_name_en: 'Fawzy Fayaz Mirai TV',
+          short_name: 'MIRAI TV',
+          slogan_ar: 'كل فصل حكاية.. وكل حلقة إبداع.. ومستقبل نصنعه معًا.',
+          logo_url: DEFAULT_LOGO,
+          studio_bg_url: DEFAULT_BG,
+          tv_frame_style: 'cinematic-3d',
+          remote_style: 'obsidian-metallic',
+          analytics_enabled: true
+        },
+        ticker: {
+          is_enabled: true,
+          auto_generate: true,
+          custom_text: '',
+          speed_seconds: 28,
+          display_mode: 'always',
+          display_duration_seconds: 60,
+          font_size_px: 12,
+          text_color: '#FFF8F0',
+          bg_color: 'rgba(7, 11, 25, 0.90)',
+          accent_color: '#E5B85C'
+        },
+        tokkatsuCategories: [
+          'العلاقات الإنسانية', 'المشاركة الاجتماعية', 'تحقيق الذات', 'الإدارة الذاتية',
+          'الأنشطة الجماعية', 'المبادرة والاستقلالية', 'اتخاذ القرارات', 'حل المشكلات',
+          'تحمل المسؤولية', 'تحسين الحياة المدرسية', 'التعلم من خلال الممارسة والخبرة',
+          'مناقشة الفصل', 'التوجيه الصفي', 'رائد الفصل اليومي', 'الأنشطة المدرسية'
+        ],
+        allSkills: [
+          'التعاون', 'القيادة', 'تحمل المسؤولية', 'الإدارة الذاتية', 'التواصل',
+          'احترام الآخرين', 'اتخاذ القرار', 'حل المشكلات', 'التفكير الإبداعي',
+          'الانتماء للمجتمع', 'الثقة بالنفس'
+        ],
+        channels: [
+          { id: 1, channel_number: 1, name: 'حكاية فصل', accent_color: '#F48FB1', is_visible: true, is_default: false, is_live_channel: false, is_demo: true },
+          { id: 2, channel_number: 2, name: 'عالم التوكاتسو', accent_color: '#E5B85C', is_visible: true, is_default: true, is_live_channel: false, is_demo: true },
+          { id: 3, channel_number: 3, name: 'إبداع ومواهب', accent_color: '#C084FC', is_visible: true, is_default: false, is_live_channel: false, is_demo: true },
+          { id: 4, channel_number: 4, name: 'علوم وتجارب', accent_color: '#38BDF8', is_visible: true, is_default: false, is_live_channel: false, is_demo: true },
+          { id: 5, channel_number: 5, name: 'اليابان في مدرستنا', accent_color: '#FB7185', is_visible: true, is_default: false, is_live_channel: false, is_demo: true },
+          { id: 6, channel_number: 6, name: 'مهارات الحياة', accent_color: '#34D399', is_visible: true, is_default: false, is_live_channel: false, is_demo: true },
+          { id: 7, channel_number: 7, name: 'قيم وسلوكيات', accent_color: '#FBBF24', is_visible: true, is_default: false, is_live_channel: false, is_demo: true },
+          { id: 8, channel_number: 8, name: 'لقاءات وحوارات', accent_color: '#60A5FA', is_visible: true, is_default: false, is_live_channel: false, is_demo: true },
+          { id: 9, channel_number: 9, name: 'مبادرات مدرسية', accent_color: '#4ADE80', is_visible: true, is_default: false, is_live_channel: false, is_demo: true },
+          { id: 10, channel_number: 10, name: 'البث المباشر', accent_color: '#EF4444', is_visible: true, is_default: false, is_live_channel: true, is_demo: true },
+          { id: 11, channel_number: 11, name: 'تدريب وتطوير', accent_color: '#A78BFA', is_visible: true, is_default: false, is_live_channel: false, is_demo: true },
+          { id: 12, channel_number: 12, name: 'الفعاليات والمناسبات', accent_color: '#F97316', is_visible: true, is_default: false, is_live_channel: false, is_demo: true }
+        ],
+        programs: [
+          { id: 1, channel_id: 1, title: 'يوميات فصولنا', playback_mode: 'vod' },
+          { id: 2, channel_id: 2, title: 'فصلنا مسؤوليتنا', playback_mode: 'sequential' },
+          { id: 3, channel_id: 3, title: 'مسرح المواهب', playback_mode: 'vod' },
+          { id: 4, channel_id: 4, title: 'مختبر المستقبل', playback_mode: 'vod' },
+          { id: 5, channel_id: 5, title: 'جسر الساكورا والنيل', playback_mode: 'vod' },
+          { id: 6, channel_id: 6, title: 'مهارتي قوتي', playback_mode: 'vod' },
+          { id: 7, channel_id: 7, title: 'بوصلة القيم', playback_mode: 'vod' },
+          { id: 8, channel_id: 8, title: 'حوارات ميراي', playback_mode: 'scheduled' },
+          { id: 9, channel_id: 9, title: 'بصمتنا الخضراء', playback_mode: 'vod' },
+          { id: 10, channel_id: 11, title: 'أكاديمية المعلم المبدع', playback_mode: 'vod' },
+          { id: 11, channel_id: 12, title: 'احتفالات ميراي', playback_mode: 'vod' }
+        ],
+        episodes: [
+          {
+            id: 1, channel_id: 1, program_id: 1, episode_number: '01',
+            title: 'صباح التنظيم والابتسامة في فصل الساكورا',
+            class_name: 'فصل الساكورا 4/أ', grade_level: 'الصف الرابع الابتدائي',
+            presenter_name: 'الطالبة مريم أحمد', crew_names: 'فريق الإعلام الصفي 4/أ',
+            activity_type: 'توجيه صفي وريادة يومية', air_date: '2026-12-10', duration_seconds: 240,
+            objective: 'تعزيز الترحيب الصباحي وبناء مناخ صفي إيجابي منظم',
+            tokkatsu_category: 'التوجيه الصفي',
+            tokkatsu_philosophy: 'تطبيق لقاء الصباح (أسا نو كاي) لتعزيز العلاقات الإنسانية وبداية اليوم بطاقة إيجابية.',
+            targeted_skills: ['التواصل', 'القيادة', 'احترام الآخرين', 'الإدارة الذاتية'],
+            observed_skills: ['التواصل', 'احترام الآخرين'],
+            targeted_values: ['الاحترام المتبادل', 'التعاون والعمل بروح الفريق'],
+            educational_impact: 'لوحظ ارتفاع مشاركة الطلاب الخجولين في التعبير عن مشاعرهم خلال لقاء الصباح.',
+            impact_indicators: 'انتظام 95% من الطلاب في الحضور الصباحي؛ تناوب 5 طلاب على دور رائد اليوم أسبوعيًا.',
+            video_source_type: 'demo', video_url: '', status: 'published', approval_status: 'approved', visibility: 'public', guardian_consent: true, is_demo: true
+          },
+          {
+            id: 2, channel_id: 2, program_id: 2, episode_number: '01',
+            title: 'معًا نجعل فصلنا أفضل',
+            class_name: 'فصل النيل 5/ب', grade_level: 'الصف الخامس الابتدائي',
+            presenter_name: 'الطالب يوسف محمود', crew_names: 'لجنة التوكاتسو الطلابية',
+            activity_type: 'مناقشة فصل (جاكّيو كاتسودو)', air_date: '2026-12-10', duration_seconds: 270,
+            objective: 'تنمية تحمل المسؤولية والعمل الجماعي',
+            tokkatsu_category: 'مناقشة الفصل',
+            tokkatsu_philosophy: 'مشاركة الطلاب في تحسين حياتهم الصفية من خلال الحوار واتخاذ القرارات وتنفيذها بصورة جماعية.',
+            targeted_skills: ['القيادة', 'التعاون', 'التواصل', 'الإدارة الذاتية', 'حل المشكلات'],
+            observed_skills: ['التعاون', 'تحمل المسؤولية', 'التواصل'],
+            targeted_values: ['التعاون والعمل بروح الفريق', 'النظافة والنظام'],
+            educational_impact: 'اتفق الطلاب ديمقراطيًا على خطة تنظيم المكتبة الصفية وتوزيع الأدوار دون تدخل مباشر من المعلم.',
+            impact_indicators: 'تنفيذ خطة التنظيف اليومي ذاتيًا خلال 10 دقائق؛ تقديم 4 مقترحات طلابية قابلة للتنفيذ.',
+            video_source_type: 'demo', video_url: '', status: 'published', approval_status: 'approved', visibility: 'public', guardian_consent: true, is_demo: true
+          },
+          {
+            id: 3, channel_id: 3, program_id: 3, episode_number: '01',
+            title: 'أوريجامي الحكايات: من الورق إلى المسرح',
+            class_name: 'فصل الشمس 3/ج', grade_level: 'الصف الثالث الابتدائي',
+            presenter_name: 'الطالبة سلمى كريم', crew_names: 'نادي الفنون المدرسية',
+            activity_type: 'ورشة فنية ومسرحية', air_date: '2026-12-09', duration_seconds: 255,
+            objective: 'إطلاق الخيال الإبداعي وربط الفن الياباني بالقصص المصرية',
+            tokkatsu_category: 'تحقيق الذات',
+            tokkatsu_philosophy: 'إتاحة مساحة آمنة لكل طالب للتعبير عن موهبته وتقدير إبداعات زملائه.',
+            targeted_skills: ['التفكير الإبداعي', 'الثقة بالنفس', 'التعاون'],
+            observed_skills: ['التفكير الإبداعي', 'الثقة بالنفس'],
+            targeted_values: ['الانتماء والفخر بالهوية', 'المثابرة والإتقان'],
+            educational_impact: 'قدم الطلاب عرضًا مسرحيًا قصيرًا باستخدام مجسمات الأوريجامي التي صنعوها بأيديهم.',
+            impact_indicators: 'مشاركة 18 طالبًا في تصميم المشاهد؛ استكمال العرض بثقة عالية.',
+            video_source_type: 'demo', video_url: '', status: 'published', approval_status: 'approved', visibility: 'public', guardian_consent: true, is_demo: true
+          },
+          {
+            id: 4, channel_id: 4, program_id: 4, episode_number: '01',
+            title: 'طاقة الشمس والماء: تجربة تنقية المياه',
+            class_name: 'فصل فوجي 6/أ', grade_level: 'الصف السادس الابتدائي',
+            presenter_name: 'الطالب عمر طارق', crew_names: 'نادي العلوم الصغير',
+            activity_type: 'تجربة علمية جماعية', air_date: '2026-12-08', duration_seconds: 300,
+            objective: 'تنمية التفكير العلمي والعمل المعملي الجماعي لحل مشكلات البيئة',
+            tokkatsu_category: 'التعلم من خلال الممارسة والخبرة',
+            tokkatsu_philosophy: 'التعلم عبر التجربة المباشرة والربط بين المعرفة العلمية وحياة المجتمع اليومية.',
+            targeted_skills: ['حل المشكلات', 'التعاون', 'التفكير الإبداعي', 'اتخاذ القرار'],
+            observed_skills: ['حل المشكلات', 'التعاون'],
+            targeted_values: ['المثابرة والإتقان', 'النظافة والنظام'],
+            educational_impact: 'نجحت المجموعات في تصميم مرشح مياه بسيط وتوثيق نتائج القياس بدقة علمية.',
+            impact_indicators: 'تسجيل 3 ملاحظات علمية دقيقة لكل مجموعة؛ التزام كامل بقواعد السلامة.',
+            video_source_type: 'demo', video_url: '', status: 'published', approval_status: 'approved', visibility: 'public', guardian_consent: true, is_demo: true
+          },
+          {
+            id: 5, channel_id: 5, program_id: 5, episode_number: '01',
+            title: 'مفهوم الكايزن في حياتنا اليومية',
+            class_name: 'فصل الإبداع 1/إعدادي', grade_level: 'الصف الأول الإعدادي',
+            presenter_name: 'الطالبة نورهان خالد', crew_names: 'فريق التبادل الثقافي',
+            activity_type: 'نشاط ثقافي تفاعلي', air_date: '2026-12-07', duration_seconds: 260,
+            objective: 'تعريف الطلاب بمفهوم التحسين المستمر (كايزن) وتطبيقه في المذاكرة والنظام',
+            tokkatsu_category: 'تحسين الحياة المدرسية',
+            tokkatsu_philosophy: 'الاستفادة من القيم اليابانية العملية مع الاعتزاز بالجذور والهوية المصرية.',
+            targeted_skills: ['الإدارة الذاتية', 'التفكير الإبداعي', 'الانتماء للمجتمع'],
+            observed_skills: ['الإدارة الذاتية'],
+            targeted_values: ['المثابرة والإتقان', 'الانتماء والفخر بالهوية'],
+            educational_impact: 'بدأ الطلاب بتطبيق خطوات تحسين صغيرة أسبوعية في تنظيم دفاترهم وحقائبهم.',
+            impact_indicators: 'تقديم 12 فكرة كايزن يومية من طلاب الفصل وتنفيذ 8 منها فعليًا.',
+            video_source_type: 'demo', video_url: '', status: 'published', approval_status: 'approved', visibility: 'public', guardian_consent: true, is_demo: true
+          },
+          {
+            id: 6, channel_id: 6, program_id: 6, episode_number: '01',
+            title: 'كيف نخطط لوقتنا بذكاء؟',
+            class_name: 'فصل النيل 5/ب', grade_level: 'الصف الخامس الابتدائي',
+            presenter_name: 'الطالب آدم شريف', crew_names: 'فريق مهارات الحياة',
+            activity_type: 'ورشة تخطيط شخصي', air_date: '2026-12-06', duration_seconds: 245,
+            objective: 'تمكين الطالب من بناء جدول يومي متوازن بين الدراسة واللعب والراحة',
+            tokkatsu_category: 'الإدارة الذاتية',
+            tokkatsu_philosophy: 'تدريب الطلاب على إدارة شؤونهم اليومية باستقلالية ومسؤولية.',
+            targeted_skills: ['الإدارة الذاتية', 'اتخاذ القرار', 'تحمل المسؤولية'],
+            observed_skills: ['الإدارة الذاتية', 'تحمل المسؤولية'],
+            targeted_values: ['الأمانة والانضباط', 'المثابرة والإتقان'],
+            educational_impact: 'صمم كل طالب خريطة أسبوعية شخصية وراجع التزامه بها في نهاية الأسبوع.',
+            impact_indicators: 'إتمام 85% من الطلاب لبطاقة التقييم الذاتي الأسبوعية.',
+            video_source_type: 'demo', video_url: '', status: 'published', approval_status: 'approved', visibility: 'public', guardian_consent: true, is_demo: true
+          },
+          {
+            id: 7, channel_id: 7, program_id: 7, episode_number: '01',
+            title: 'الاحترام في الحوار: كيف نستمع لزملائنا؟',
+            class_name: 'فصل الساكورا 4/أ', grade_level: 'الصف الرابع الابتدائي',
+            presenter_name: 'الطالبة هنا وليد', crew_names: 'أصدقاء القيم',
+            activity_type: 'نشاط قيمي وحواري', air_date: '2026-12-05', duration_seconds: 230,
+            objective: 'ترسيخ آداب الاستماع الفعال وتقبل الاختلاف داخل الفصل',
+            tokkatsu_category: 'العلاقات الإنسانية',
+            tokkatsu_philosophy: 'تنمية التعاطف والاحترام المتبادل كأساس لمجتمع مدرسي آمن وداعم.',
+            targeted_skills: ['احترام الآخرين', 'التواصل', 'الانتماء للمجتمع'],
+            observed_skills: ['احترام الآخرين', 'التواصل'],
+            targeted_values: ['الاحترام المتبادل', 'الأمانة والانضباط'],
+            educational_impact: 'تراجع المقاطعات أثناء الحوار الصفي وازدادت عبارات التشجيع بين الزملاء.',
+            impact_indicators: 'التزام الفصل بميثاق الاستماع المتفق عليه خلال 4 جلسات متتالية.',
+            video_source_type: 'demo', video_url: '', status: 'published', approval_status: 'approved', visibility: 'public', guardian_consent: true, is_demo: true
+          },
+          {
+            id: 8, channel_id: 8, program_id: 8, episode_number: '01',
+            title: 'شراكة الأسرة والمدرسة في نجاح التوكاتسو',
+            class_name: 'مجلس الأمناء والمعلمين', grade_level: 'أولياء الأمور والمعلمون',
+            presenter_name: 'فريق الحوار التربوي', crew_names: 'استوديو ميراي',
+            activity_type: 'لقاء حواري تربوي', air_date: '2026-12-04', duration_seconds: 360,
+            objective: 'توضيح دور الأسرة في دعم أنشطة التوكاتسو وبناء شخصية الطفل في المنزل',
+            tokkatsu_category: 'المشاركة الاجتماعية',
+            tokkatsu_philosophy: 'تكامل دور المدرسة والأسرة لتعزيز القيم والمهارات الحياتية للطلاب.',
+            targeted_skills: ['التواصل', 'الانتماء للمجتمع', 'التعاون'],
+            observed_skills: ['التواصل', 'التعاون'],
+            targeted_values: ['التعاون والعمل بروح الفريق', 'الاحترام المتبادل'],
+            educational_impact: 'تفاعل أولياء الأمور بتقديم أمثلة عملية لتطبيق مسؤوليات يومية للأطفال بالمنزل.',
+            impact_indicators: 'مشاركة 35 ولي أمر في استبيان المتابعة وتطبيق مهام منزلية أسبوعية.',
+            video_source_type: 'demo', video_url: '', status: 'published', approval_status: 'approved', visibility: 'public', guardian_consent: true, is_demo: true
+          },
+          {
+            id: 9, channel_id: 9, program_id: 9, episode_number: '01',
+            title: 'مبادرة مدرستنا بلا نفايات ورقية',
+            class_name: 'فصل فوجي 6/أ', grade_level: 'الصف السادس الابتدائي',
+            presenter_name: 'الطالب زياد هاني', crew_names: 'سفراء البيئة',
+            activity_type: 'مبادرة مجتمعية مدرسية', air_date: '2026-12-03', duration_seconds: 250,
+            objective: 'تشجيع المبادرة الطلابية وإعادة التدوير للحفاظ على بيئة المدرسة',
+            tokkatsu_category: 'المبادرة والاستقلالية',
+            tokkatsu_philosophy: 'تمكين الطلاب من رصد التحديات البيئية وقيادة حلول مستدامة.',
+            targeted_skills: ['القيادة', 'الانتماء للمجتمع', 'حل المشكلات', 'تحمل المسؤولية'],
+            observed_skills: ['الانتماء للمجتمع', 'تحمل المسؤولية'],
+            targeted_values: ['النظافة والنظام', 'التعاون والعمل بروح الفريق'],
+            educational_impact: 'تجهيز صناديق فرز الورق في 10 فصول وإعادة استخدام الورق في الأنشطة الفنية.',
+            impact_indicators: 'انخفاض الهدر الورقي الملاحظ في سلال الفصول خلال أسبوعين.',
+            video_source_type: 'demo', video_url: '', status: 'published', approval_status: 'approved', visibility: 'public', guardian_consent: true, is_demo: true
+          },
+          {
+            id: 10, channel_id: 11, program_id: 10, episode_number: '01',
+            title: 'دور الميسر في جلسة مناقشة الفصل',
+            class_name: 'وحدة التدريب المدرسي', grade_level: 'المعلمون والمشرفون',
+            presenter_name: 'فريق التوجيه والتدريب', crew_names: 'أكاديمية ميراي',
+            activity_type: 'ورشة تطوير مهني', air_date: '2026-12-02', duration_seconds: 310,
+            objective: 'تطوير مهارات المعلمين في إدارة الحوار الطلابي دون توجيه مفرط',
+            tokkatsu_category: 'مناقشة الفصل',
+            tokkatsu_philosophy: 'إعداد المعلم ليكون ميسرًا داعمًا لاستقلالية الطلاب في التفكير واتخاذ القرار.',
+            targeted_skills: ['القيادة', 'التواصل', 'اتخاذ القرار'],
+            observed_skills: ['التواصل'],
+            targeted_values: ['المثابرة والإتقان', 'الاحترام المتبادل'],
+            educational_impact: 'تبادل المعلمون نماذج عملية لأسئلة مفتوحة تشجع الطلاب على التحليل الجماعي.',
+            impact_indicators: 'تطبيق بطاقة ملاحظة جلسة المناقشة في 6 فصول تجريبية.',
+            video_source_type: 'demo', video_url: '', status: 'published', approval_status: 'approved', visibility: 'public', guardian_consent: true, is_demo: true
+          },
+          {
+            id: 11, channel_id: 12, program_id: 11, episode_number: '01',
+            title: 'اليوم الرياضي المصري الياباني (أوندوكاي)',
+            class_name: 'جميع الفصول', grade_level: 'المرحلة الابتدائية',
+            presenter_name: 'الطالبتان ليلى وملك', crew_names: 'فريق تغطية الفعاليات',
+            activity_type: 'فعالية مدرسية كبرى', air_date: '2026-12-01', duration_seconds: 320,
+            objective: 'تعزيز الروح الرياضية والتشجيع الجماعي والعمل بروح الفريق الواحد',
+            tokkatsu_category: 'الأنشطة المدرسية',
+            tokkatsu_philosophy: 'تنظيم ألعاب جماعية يتشارك فيها الجميع لتحقيق الفوز المشترك لا الفردي.',
+            targeted_skills: ['التعاون', 'الانتماء للمجتمع', 'الثقة بالنفس', 'القيادة'],
+            observed_skills: ['التعاون', 'الانتماء للمجتمع'],
+            targeted_values: ['التعاون والعمل بروح الفريق', 'الاحترام المتبادل'],
+            educational_impact: 'سادت أجواء من التشجيع الإيجابي وتنظيم الفرق بقيادة طلاب الصف السادس.',
+            impact_indicators: 'مشاركة 100% من الطلاب الحاضرين في الألعاب الجماعية.',
+            video_source_type: 'demo', video_url: '', status: 'published', approval_status: 'approved', visibility: 'public', guardian_consent: true, is_demo: true
+          },
+          {
+            id: 12, channel_id: 2, program_id: 2, episode_number: '02',
+            title: 'رائد الفصل اليومي: تجربة قيادة جديدة كل صباح (مسودة)',
+            class_name: 'فصل النيل 5/ب', grade_level: 'الصف الخامس الابتدائي',
+            presenter_name: 'الطالب كريم سامي', crew_names: 'لجنة التوكاتسو',
+            activity_type: 'رائد الفصل اليومي', air_date: '2026-12-12', duration_seconds: 210,
+            objective: 'منح كل طالب فرصة القيادة اليومية وتنظيم مهام الفصل',
+            tokkatsu_category: 'رائد الفصل اليومي',
+            tokkatsu_philosophy: 'تدوير القيادة اليومية بين جميع الطلاب دون تمييز لتنمية الثقة بالنفس.',
+            targeted_skills: ['القيادة', 'الثقة بالنفس', 'تحمل المسؤولية'],
+            observed_skills: [],
+            targeted_values: ['الأمانة والانضباط'],
+            educational_impact: 'قيد المراجعة التربوية قبل النشر.',
+            impact_indicators: 'لم تُعتمد بعد.',
+            video_source_type: 'demo', video_url: '', status: 'draft', approval_status: 'pending', visibility: 'public', guardian_consent: false, is_demo: true
+          }
+        ],
+        liveStream: {
+          id: 1,
+          channel_id: 10,
+          event_title: 'مهرجان التوكاتسو والابتكار الطلابي (موعد تجريبي)',
+          presenter_name: 'فريق البث المدرسي المباشر',
+          stream_url: '',
+          stream_type: 'hls',
+          scheduled_start: new Date(Date.now() + 2 * 3600 * 1000).toISOString(),
+          scheduled_end: new Date(Date.now() + 3 * 3600 * 1000).toISOString(),
+          status: 'scheduled', // scheduled | live | ended
+          objective: 'مشاركة أولياء الأمور والمجتمع المدرسي لحظات الإبداع الطلابي المباشر',
+          tokkatsu_philosophy: 'الأنشطة المدرسية والمشاركة الاجتماعية الفعالة',
+          targeted_skills: ['التواصل', 'الثقة بالنفس', 'الانتماء للمجتمع'],
+          targeted_values: ['التعاون والعمل بروح الفريق', 'الانتماء والفخر بالهوية']
+        },
+        intros: [
+          { id: 1, title: 'مقدمة فوزي فياز ميراي تي ڤي الرسمية', intro_type: 'channel', caption: 'كل فصل حكاية.. وكل حلقة إبداع.. ومستقبل نصنعه معًا', duration: 4, is_enabled: true },
+          { id: 2, title: 'مقدمة البرنامج التربوي', intro_type: 'program', caption: 'نربط كل نشاط مدرسي بهدفه التربوي وفلسفة التوكاتسو', duration: 3, is_enabled: true },
+          { id: 3, title: 'فاصل: ابقوا معنا', intro_type: 'interstitial', caption: 'ابقوا معنا.. الحلقة تنطلق الآن على شاشة MIRAI TV', duration: 3, is_enabled: true }
+        ],
+        schedules: [
+          { id: 1, day_scope: 'today', channel_id: 1, program_title: 'يوميات فصولنا', ep: '01', time: '14:00 - 14:45', status: 'ended', mode: 'جدول زمني' },
+          { id: 2, day_scope: 'today', channel_id: 2, program_title: 'فصلنا مسؤوليتنا', ep: '01', time: '15:00 - 15:45', status: 'airing', mode: 'متتابع' },
+          { id: 3, day_scope: 'today', channel_id: 10, program_title: 'مهرجان التوكاتسو والابتكار الطلابي', ep: 'مباشر', time: '17:30 - 18:30', status: 'upcoming', mode: 'بث مباشر' },
+          { id: 4, day_scope: 'today', channel_id: 4, program_title: 'مختبر المستقبل', ep: '01', time: '19:00 - 19:45', status: 'upcoming', mode: 'VOD' },
+          { id: 5, day_scope: 'tomorrow', channel_id: 3, program_title: 'مسرح المواهب', ep: '01', time: '16:00 - 16:45', status: 'upcoming', mode: 'جدول زمني' },
+          { id: 6, day_scope: 'tomorrow', channel_id: 5, program_title: 'جسر الساكورا والنيل', ep: '01', time: '17:00 - 17:45', status: 'upcoming', mode: 'VOD' },
+          { id: 7, day_scope: 'week', channel_id: 8, program_title: 'حوارات ميراي', ep: '01', time: 'الخميس 18:00', status: 'upcoming', mode: 'جدول زمني' },
+          { id: 8, day_scope: 'week', channel_id: 12, program_title: 'احتفالات ميراي (أوندوكاي)', ep: '01', time: 'السبت 11:00', status: 'upcoming', mode: 'متتابع' }
+        ]
+      };
+
+      const state = JSON.parse(JSON.stringify(INITIAL_STATE));
+
+      // Load saved viewer favorites / watch history safely
+      try {
+        const favs = JSON.parse(localStorage.getItem('mirai_favorites') || '[]');
+        if (Array.isArray(favs)) state.favorites = favs;
+        const hist = JSON.parse(localStorage.getItem('mirai_history') || '{}');
+        if (hist && typeof hist === 'object') state.watchHistory = hist;
+      } catch (e) {}
+
+      // ==================== HELPERS ====================
+      const $ = (id) => document.getElementById(id);
+      let toastTimeout = null;
+      function showToast(msg) {
+        $('toastText').textContent = msg;
+        $('toastBox').classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => $('toastBox').classList.add('hidden'), 2800);
+      }
+
+      function formatTimeSec(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        if (h > 0) {
+          return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+        }
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+      function formatBytes(bytes) {
+        if (!bytes) return '0 MB';
+        if (bytes >= 1024 * 1024 * 1024) return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      function blinkIR() {
+        const led = $('rcIRLed');
+        if (!led) return;
+        led.style.background = '#EF4444';
+        led.style.boxShadow = '0 0 10px #EF4444';
+        setTimeout(() => { led.style.background = ''; led.style.boxShadow = ''; }, 180);
+      }
+
+      function playClickTone(freq = 520, dur = 0.05) {
+        if (state.isMuted) return;
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.value = (state.volume / 100) * 0.06;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + dur);
+          setTimeout(() => ctx.close(), 120);
+        } catch (e) {}
+      }
+
+      function getPublicEpisodes() {
+        return state.episodes.filter(e => e.status === 'published' && e.approval_status === 'approved' && e.visibility === 'public');
+      }
+
+      function getVisibleChannels() {
+        return state.channels.filter(c => c.is_visible).sort((a, b) => a.channel_number - b.channel_number);
+      }
+
+      function getActiveChannel() {
+        const vis = getVisibleChannels();
+        return vis.find(c => c.id === state.activeChannelId) || vis[0];
+      }
+
+      function getChannelEpisodes(channelId) {
+        return getPublicEpisodes().filter(e => e.channel_id === channelId);
+      }
+
+      function getActiveEpisode() {
+        const ch = getActiveChannel();
+        if (!ch || ch.is_live_channel) return null;
+        const eps = getChannelEpisodes(ch.id);
+        return eps.find(e => e.id === state.activeEpisodeId) || eps[0] || null;
+      }
+
+      function getProgramTitle(progId) {
+        const p = state.programs.find(x => x.id === progId);
+        return p ? p.title : 'برنامج تعليمي';
+      }
+
+      // ==================== SAKURA PETALS GENERATOR ====================
+      function initSakura() {
+        const container = $('sakuraContainer');
+        container.innerHTML = '';
+        for (let i = 0; i < 16; i++) {
+          const petal = document.createElement('div');
+          petal.className = 'sakura-petal';
+          petal.style.left = (Math.random() * 100) + 'vw';
+          petal.style.animationDuration = (9 + Math.random() * 10) + 's';
+          petal.style.animationDelay = (-Math.random() * 12) + 's';
+          petal.style.transform = `scale(${0.65 + Math.random() * 0.7})`;
+          container.appendChild(petal);
+        }
+      }
+
+      // ==================== CAIRO CLOCK & LIVE COUNTDOWN ====================
+      function updateCairoClock() {
+        try {
+          const now = new Date();
+          const timeStr = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now);
+          const dateStr = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', year: 'numeric', month: 'short', day: 'numeric' }).format(now);
+          $('cairoClockHeader').textContent = timeStr;
+          $('osdClock').textContent = timeStr;
+          $('osdDate').textContent = dateStr;
+        } catch (e) {}
+
+        // Live Countdown on CH 10
+        const ch = getActiveChannel();
+        if (ch && ch.is_live_channel && state.liveStream.status === 'scheduled') {
+          const diff = Math.max(0, new Date(state.liveStream.scheduled_start).getTime() - Date.now());
+          const hrs = Math.floor(diff / 3600000);
+          const mins = Math.floor((diff % 3600000) / 60000);
+          const secs = Math.floor((diff % 60000) / 1000);
+          $('liveCountdownTimer').textContent =
+            `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+      }
+
+      // ==================== ANIMATED VIRTUAL BROADCAST STUDIO CANVAS ====================
+      let canvasPhase = 0;
+      let studioAnimId = null;
+      function startStudioCanvasLoop() {
+        if (studioAnimId) cancelAnimationFrame(studioAnimId);
+        const canvas = $('studioCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function draw() {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0 && (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height))) {
+            canvas.width = Math.floor(rect.width);
+            canvas.height = Math.floor(rect.height);
+          }
+          const w = canvas.width || 800;
+          const h = canvas.height || 450;
+          const ch = getActiveChannel();
+          const accent = ch ? ch.accent_color : '#E5B85C';
+
+          // Deep studio gradient
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, '#070C1E');
+          grad.addColorStop(0.55, '#101935');
+          grad.addColorStop(1, '#1A0F24');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Mount Fuji + Egyptian Pyramid subtle studio skyline silhouette
+          ctx.save();
+          ctx.globalAlpha = 0.18;
+          // Fuji (left)
+          ctx.beginPath();
+          ctx.moveTo(w * 0.02, h * 0.88);
+          ctx.lineTo(w * 0.22, h * 0.42);
+          ctx.lineTo(w * 0.28, h * 0.42);
+          ctx.lineTo(w * 0.48, h * 0.88);
+          ctx.closePath();
+          ctx.fillStyle = '#93C5FD';
+          ctx.fill();
+          // Pyramids (right)
+          ctx.beginPath();
+          ctx.moveTo(w * 0.56, h * 0.88);
+          ctx.lineTo(w * 0.72, h * 0.48);
+          ctx.lineTo(w * 0.88, h * 0.88);
+          ctx.closePath();
+          ctx.fillStyle = '#E5B85C';
+          ctx.fill();
+          ctx.restore();
+
+          // Studio light beams & broadcast waveform when playing
+          if (state.isPlaying && state.poweredOn && !state.reducedMotion) {
+            canvasPhase += 0.028;
+          }
+          ctx.save();
+          ctx.strokeStyle = accent;
+          ctx.globalAlpha = 0.35;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 14) {
+            const y = h * 0.76 + Math.sin(x * 0.015 + canvasPhase) * 14 + Math.cos(x * 0.03 - canvasPhase * 1.4) * 7;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          // Soft floating sakura orbs
+          for (let i = 0; i < 10; i++) {
+            const px = ((i * 113 + canvasPhase * 18) % (w + 40)) - 20;
+            const py = (h * 0.15) + ((i * 57 + Math.sin(canvasPhase + i) * 30) % (h * 0.65));
+            ctx.beginPath();
+            ctx.arc(px, py, 3.5 + (i % 3), 0, Math.PI * 2);
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(244,143,177,0.45)' : 'rgba(229,184,92,0.4)';
+            ctx.fill();
+          }
+          ctx.restore();
+
+          studioAnimId = requestAnimationFrame(draw);
+        }
+        draw();
+      }
+
+      // Demo Playback Timer (tracks episode progress & saves watch history)
+      let playbackInterval = null;
+      function startPlaybackTick() {
+        clearInterval(playbackInterval);
+        playbackInterval = setInterval(() => {
+          if (!state.poweredOn || !state.isPlaying) return;
+          const ep = getActiveEpisode();
+          if (!ep || ep.video_source_type !== 'demo') return;
+          state.currentTimeSec += 1;
+          if (state.currentTimeSec >= ep.duration_seconds) {
+            state.currentTimeSec = 0;
+          }
+          const pct = Math.min(100, (state.currentTimeSec / Math.max(1, ep.duration_seconds)) * 100);
+          $('ctrlProgress').value = pct;
+          $('ctrlTimeDisplay').textContent = `${formatTimeSec(state.currentTimeSec)} / ${formatTimeSec(ep.duration_seconds)}`;
+          state.watchHistory[ep.id] = state.currentTimeSec;
+          try { localStorage.setItem('mirai_history', JSON.stringify(state.watchHistory)); } catch (e) {}
+        }, 1000);
+      }
+
+      // ==================== STOP PREVIOUS VIDEO & RENDER PLAYER ====================
+      function stopAllMedia() {
+        const vid = $('html5Video');
+        vid.pause();
+        vid.removeAttribute('src');
+        vid.load();
+        vid.classList.add('hidden');
+        $('btnTapToPlayVideo').classList.add('hidden');
+        const iframe = $('embedIframe');
+        iframe.src = 'about:blank';
+        iframe.classList.add('hidden');
+        $('broadcastCanvasStage').classList.remove('hidden');
+        $('videoErrorBox').classList.add('hidden');
+        $('liveCountdownBox').classList.add('hidden');
+      }
+
+      function parseYouTubeEmbed(url) {
+        const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+        return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0` : null;
+      }
+
+      function parseVimeoEmbed(url) {
+        const m = url.match(/vimeo\.com\/(\d+)/);
+        return m ? `https://player.vimeo.com/video/${m[1]}?autoplay=1` : null;
+      }
+
+      function renderPlayer() {
+        stopAllMedia();
+        const ch = getActiveChannel();
+        if (!ch) return;
+
+        // Ambient TV Glow matches channel color
+        $('tvFrameOuter').style.setProperty('--tv-ambient', ch.accent_color + '44');
+
+        // Channel 10: Live Broadcast Channel
+        if (ch.is_live_channel) {
+          const ls = state.liveStream;
+          $('osdChNum').textContent = `CH ${String(ch.channel_number).padStart(2, '0')}`;
+          $('osdChName').textContent = ch.name;
+          $('osdSubMeta').textContent = `${ls.event_title} • ${ls.presenter_name}`;
+          $('tvEpisodeDemoTag').textContent = 'قناة البث المباشر للفعاليات';
+
+          if (ls.status === 'live') {
+            $('osdLiveBadge').classList.remove('hidden');
+            $('osdLiveBadge').classList.add('inline-flex');
+            $('broadcastModeLabel').textContent = '🔴 بث مباشر فعلي الآن';
+            $('broadcastEpTitle').textContent = ls.event_title;
+            $('broadcastProgMeta').textContent = `تقديم: ${ls.presenter_name}`;
+            if (ls.stream_url) {
+              loadExternalVideo(ls.stream_type, ls.stream_url);
+            }
+          } else {
+            $('osdLiveBadge').classList.add('hidden');
+            $('osdLiveBadge').classList.remove('inline-flex');
+            $('broadcastModeLabel').textContent = ls.status === 'ended' ? 'انتهى البث المباشر' : 'شاشة انتظار البث المباشر';
+            $('broadcastEpTitle').textContent = ls.event_title;
+            $('broadcastProgMeta').textContent = ls.presenter_name;
+            $('liveCountdownBox').classList.remove('hidden');
+            $('liveWaitHeadline').textContent = ls.status === 'ended' ? 'انتهى البث المباشر — سيتم إضافته للأرشيف قريبًا' : 'ترقبوا البث القادم';
+            $('liveWaitSub').textContent = ls.status === 'ended' ? 'شكرًا لمتابعتكم على شاشة فوزي فياز ميراي تي ڤي' : 'العد التنازلي لانطلاق الفعالية بتوقيت القاهرة:';
+            if (ls.status === 'ended') $('liveCountdownTimer').textContent = 'انتهى البث';
+          }
+          renderTicker(null, ls);
+          renderEducationalCard(null, ls);
+          return;
+        }
+
+        // Standard Channel with Programs & Episodes
+        $('osdLiveBadge').classList.add('hidden');
+        $('osdLiveBadge').classList.remove('inline-flex');
+        const ep = getActiveEpisode();
+        $('osdChNum').textContent = `CH ${String(ch.channel_number).padStart(2, '0')}`;
+        $('osdChName').textContent = ch.name;
+
+        if (!ep) {
+          $('osdSubMeta').textContent = 'لا توجد حلقات منشورة في هذه القناة حاليًا';
+          $('broadcastModeLabel').textContent = ch.name;
+          $('broadcastEpTitle').textContent = 'ترقبوا حلقات جديدة قريبًا';
+          $('broadcastProgMeta').textContent = 'يمكن للإدارة إضافة ونشر الحلقات من غرفة التحكم';
+          renderTicker(null, null);
+          renderEducationalCard(null, null);
+          return;
+        }
+
+        const progTitle = getProgramTitle(ep.program_id);
+        $('osdSubMeta').textContent = `${progTitle} • الحلقة ${ep.episode_number} • ${ep.class_name} (${ep.grade_level}) • المذيع: ${ep.presenter_name}`;
+        $('broadcastModeLabel').textContent = `${progTitle} • الحلقة ${ep.episode_number}`;
+        $('broadcastEpTitle').textContent = ep.title;
+        $('broadcastProgMeta').textContent = `${ep.class_name} — ${ep.grade_level} | تقديم: ${ep.presenter_name}`;
+        $('tvEpisodeDemoTag').textContent = ep.is_demo ? 'محتوى تجريبي قابل للتعديل' : 'محتوى مدرسي معتمد';
+
+        // Resume saved watch position if available
+        state.currentTimeSec = state.watchHistory[ep.id] || 0;
+        const pct = Math.min(100, (state.currentTimeSec / Math.max(1, ep.duration_seconds)) * 100);
+        $('ctrlProgress').value = pct;
+        $('ctrlTimeDisplay').textContent = `${formatTimeSec(state.currentTimeSec)} / ${formatTimeSec(ep.duration_seconds)}`;
+
+        if (ep.video_source_type !== 'demo' && ep.video_url) {
+          loadExternalVideo(ep.video_source_type, ep.video_url);
+        }
+
+        renderTicker(ep, null);
+        renderEducationalCard(ep, null);
+      }
+
+      function loadExternalVideo(type, url) {
+        if (type === 'youtube') {
+          const embed = parseYouTubeEmbed(url);
+          if (!embed) return showVideoError('رابط YouTube غير صالح أو غير قابل للتضمين.');
+          $('broadcastCanvasStage').classList.add('hidden');
+          const iframe = $('embedIframe');
+          iframe.src = embed;
+          iframe.classList.remove('hidden');
+        } else if (type === 'vimeo') {
+          const embed = parseVimeoEmbed(url);
+          if (!embed) return showVideoError('رابط Vimeo غير صالح أو غير قابل للتضمين.');
+          $('broadcastCanvasStage').classList.add('hidden');
+          const iframe = $('embedIframe');
+          iframe.src = embed;
+          iframe.classList.remove('hidden');
+        } else if (['mp4', 'webm', 'direct', 'hls', 'cloud'].includes(type)) {
+          $('broadcastCanvasStage').classList.add('hidden');
+          const vid = $('html5Video');
+          vid.playsInline = true;
+          vid.setAttribute('playsinline', '');
+          vid.setAttribute('webkit-playsinline', '');
+          vid.setAttribute('x5-playsinline', '');
+          vid.src = url;
+          vid.muted = state.isMuted;
+          vid.volume = state.isMuted ? 0 : state.volume / 100;
+          vid.classList.remove('hidden');
+          vid.load();
+          vid.onloadedmetadata = () => {
+            if (vid.duration && isFinite(vid.duration)) {
+              $('ctrlTimeDisplay').textContent = `${formatTimeSec(vid.currentTime)} / ${formatTimeSec(vid.duration)}`;
+            }
+          };
+          vid.ontimeupdate = () => {
+            if (vid.duration && isFinite(vid.duration)) {
+              $('ctrlProgress').value = Math.min(100, (vid.currentTime / vid.duration) * 100);
+              $('ctrlTimeDisplay').textContent = `${formatTimeSec(vid.currentTime)} / ${formatTimeSec(vid.duration)}`;
+            }
+          };
+          vid.onplay = () => {
+            $('btnTapToPlayVideo').classList.add('hidden');
+            state.isPlaying = true;
+          };
+          vid.onerror = () => {
+            vid.classList.add('hidden');
+            $('btnTapToPlayVideo').classList.add('hidden');
+            $('broadcastCanvasStage').classList.remove('hidden');
+            showVideoError('تعذر تشغيل هذا الفيديو في المتصفح (قد تكون الصيغة HEVC/غير مدعومة، يُنصح بصيغة MP4 H.264).');
+          };
+          if (state.isPlaying) {
+            const playPromise = vid.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(() => {
+                // Browser blocked autoplay with sound -> show crisp tap-to-play button
+                $('btnTapToPlayVideo').classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+              });
+            }
+          }
+        }
+      }
+
+      function showVideoError(msg) {
+        const box = $('videoErrorBox');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+      }
+
+      // ==================== TICKER RENDERING ====================
+      let tickerHideTimer = null;
+      function renderTicker(ep, liveStream) {
+        const bar = $('tvTickerBar');
+        const track = $('tvTickerTrack');
+        clearTimeout(tickerHideTimer);
+
+        if (!state.ticker.is_enabled || !state.infoVisible) {
+          bar.classList.add('hidden');
+          return;
+        }
+        bar.classList.remove('hidden');
+        bar.style.background = state.ticker.bg_color;
+        bar.style.color = state.ticker.text_color;
+        track.style.fontSize = `${state.ticker.font_size_px}px`;
+        track.style.setProperty('--ticker-speed', `${state.ticker.speed_seconds}s`);
+
+        let text = state.ticker.custom_text;
+        if (state.ticker.auto_generate || !text) {
+          if (liveStream) {
+            text = `هدف البث المباشر: ${liveStream.objective} | فلسفة التوكاتسو: ${liveStream.tokkatsu_philosophy} | المهارات المستهدفة: ${(liveStream.targeted_skills || []).join('، ')} | القيم المستهدفة: ${(liveStream.targeted_values || []).join('، ')}`;
+          } else if (ep) {
+            text = `هدف الحلقة: ${ep.objective} | فلسفة التوكاتسو: ${ep.tokkatsu_philosophy} | المهارات المكتسبة: ${(ep.targeted_skills || []).join('، ')} | القيم المستهدفة: ${(ep.targeted_values || []).join('، ')}`;
+          } else {
+            text = `${state.settings.tv_name_ar} — ${state.settings.slogan_ar}`;
+          }
+        }
+        track.textContent = `«${text}»   ✦   «${text}»`;
+        track.classList.toggle('paused', state.tickerPaused);
+
+        if (state.ticker.display_mode === 'start_only') {
+          tickerHideTimer = setTimeout(() => {
+            bar.classList.add('hidden');
+          }, (state.ticker.display_duration_seconds || 60) * 1000);
+        }
+      }
+
+      // ==================== EDUCATIONAL CARD RENDERING ====================
+      function renderEducationalCard(ep, liveStream) {
+        const sec = $('educationalCardSection');
+        sec.classList.toggle('hidden', !state.infoVisible);
+
+        const ch = getActiveChannel();
+        const select = $('channelEpisodeSelect');
+        const chEps = ch && !ch.is_live_channel ? getChannelEpisodes(ch.id) : [];
+        select.innerHTML = chEps.length
+          ? chEps.map(x => `<option value="${x.id}" ${ep && x.id === ep.id ? 'selected' : ''}>الحلقة ${x.episode_number}: ${x.title}</option>`).join('')
+          : '<option value="">بث مباشر / لا توجد حلقات</option>';
+
+        if (liveStream) {
+          $('cardProgBadge').textContent = 'قناة البث المباشر';
+          $('cardEpBadge').textContent = liveStream.status === 'live' ? 'مباشر الآن' : 'بث مجدول';
+          $('cardClassBadge').textContent = 'جميع الفصول والأسرة المدرسية';
+          $('cardDemoBadge').textContent = 'فعالية مباشرة';
+          $('cardActivityTitle').textContent = liveStream.event_title;
+          $('cardPresenterLine').textContent = `تقديم: ${liveStream.presenter_name}`;
+          $('cardObjective').textContent = liveStream.objective;
+          $('cardTokkatsuCat').textContent = 'الأنشطة المدرسية';
+          $('cardTokkatsuText').textContent = liveStream.tokkatsu_philosophy;
+          $('cardTargetedSkills').innerHTML = (liveStream.targeted_skills || []).map(s => `<span class="px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-300/35 text-amber-200 text-xs font-bold">✦ ${s}</span>`).join('');
+          $('cardObservedSkills').innerHTML = '<span class="text-xs text-slate-400">يتم توثيق المهارات المثبتة بالملاحظة بعد انتهاء الفعالية.</span>';
+          $('cardValues').innerHTML = (liveStream.targeted_values || []).map(v => `<span class="px-2.5 py-1 rounded-xl bg-purple-400/15 border border-purple-300/35 text-purple-200 text-xs font-bold">♥ ${v}</span>`).join('');
+          $('cardImpact').textContent = 'يتم رصد الأثر التربوي للفعالية وتوثيقه عند أرشفة تسجيل البث.';
+          $('cardIndicators').textContent = 'مشاركة أولياء الأمور والطلاب وتفاعل المجتمع المدرسي.';
+          return;
+        }
+
+        if (!ep) {
+          $('cardActivityTitle').textContent = 'لا توجد حلقة محددة حاليًا';
+          return;
+        }
+
+        $('cardProgBadge').textContent = getProgramTitle(ep.program_id);
+        $('cardEpBadge').textContent = `الحلقة ${ep.episode_number}`;
+        $('cardClassBadge').textContent = `${ep.class_name} • ${ep.grade_level}`;
+        $('cardDemoBadge').textContent = ep.is_demo ? 'بيانات تجريبية قابلة للتعديل' : 'محتوى مدرسي حقيقي';
+        $('cardActivityTitle').textContent = ep.title;
+        $('cardPresenterLine').textContent = `تقديم: ${ep.presenter_name} • فريق العمل: ${ep.crew_names || 'الفريق الطلابي'} • نوع الفعالية: ${ep.activity_type}`;
+        $('cardObjective').textContent = ep.objective;
+        $('cardTokkatsuCat').textContent = ep.tokkatsu_category || 'توكاتسو';
+        $('cardTokkatsuText').textContent = ep.tokkatsu_philosophy;
+
+        $('cardTargetedSkills').innerHTML = (ep.targeted_skills || []).map(s =>
+          `<span class="px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-300/35 text-amber-200 text-xs font-bold">✦ ${s}</span>`
+        ).join('') || '<span class="text-xs text-slate-400">لم تُحدد مهارات بعد</span>';
+
+        $('cardObservedSkills').innerHTML = (ep.observed_skills || []).map(s =>
+          `<span class="px-2.5 py-1 rounded-xl bg-emerald-400/20 border border-emerald-400/45 text-emerald-200 text-xs font-extrabold">✓ ${s}</span>`
+        ).join('') || '<span class="text-xs text-slate-400">قيد الملاحظة والتقييم التربوي الفعلي</span>';
+
+        $('cardValues').innerHTML = (ep.targeted_values || []).map(v =>
+          `<span class="px-2.5 py-1 rounded-xl bg-purple-400/15 border border-purple-300/35 text-purple-200 text-xs font-bold">♥ ${v}</span>`
+        ).join('');
+
+        $('cardImpact').textContent = ep.educational_impact || 'قيد الرصد الميداني';
+        $('cardIndicators').textContent = ep.impact_indicators || 'قيد التوثيق';
+
+        const isFav = state.favorites.includes(ep.id);
+        $('favBtnLabel').textContent = isFav ? 'في المفضلة ♥' : 'إضافة للمفضلة';
+        $('btnFavEpisode').classList.toggle('border-pink-400', isFav);
+        $('btnFavEpisode').classList.toggle('text-pink-300', isFav);
+      }
+
+      // ==================== CHANNEL STRIP & SWITCHING ====================
+      function renderChannelStrip() {
+        const strip = $('channelStrip');
+        const vis = getVisibleChannels();
+        $('channelCountBadge').textContent = `${vis.length} قناة`;
+        strip.innerHTML = vis.map(ch => {
+          const isActive = ch.id === state.activeChannelId;
+          const liveDot = ch.is_live_channel && state.liveStream.status === 'live'
+            ? '<span class="px-1.5 py-0.5 rounded bg-red-600 text-[9px] font-black text-white">LIVE</span>' : '';
+          return `
+            <button type="button" data-ch-id="${ch.id}" class="channel-chip shrink-0 w-36 sm:w-40 text-right p-2.5 rounded-2xl border border-white/10 bg-white/5 cursor-pointer flex flex-col justify-between gap-1.5 ${isActive ? 'active' : ''}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-black text-slate-950" style="background:${ch.accent_color}">CH ${String(ch.channel_number).padStart(2, '0')}</span>
+                ${liveDot}
+              </div>
+              <div class="text-xs font-extrabold text-white truncate">${ch.name}</div>
+            </button>
+          `;
+        }).join('');
+
+        strip.querySelectorAll('[data-ch-id]').forEach(btn => {
+          btn.addEventListener('click', () => switchChannel(Number(btn.dataset.chId)));
+        });
+      }
+
+      let bannerTimer = null;
+      function switchChannel(newChannelId, triggerStatic = true) {
+        if (!state.poweredOn) togglePower();
+        const target = getVisibleChannels().find(c => c.id === newChannelId);
+        if (!target) {
+          showToast('رقم القناة غير موجود');
+          return;
+        }
+        if (state.activeChannelId !== target.id) {
+          state.previousChannelId = state.activeChannelId;
+        }
+        state.activeChannelId = target.id;
+        const eps = getChannelEpisodes(target.id);
+        state.activeEpisodeId = eps.length ? eps[0].id : null;
+
+        playClickTone(620, 0.05);
+        blinkIR();
+
+        if (triggerStatic && !state.reducedMotion) {
+          const ov = $('tvStaticOverlay');
+          ov.classList.remove('active');
+          void ov.offsetWidth;
+          ov.classList.add('active');
+        }
+
+        // Show new channel OSD banner for 3.5s
+        $('bannerChBadge').textContent = `CH ${String(target.channel_number).padStart(2, '0')}`;
+        $('bannerChTitle').textContent = target.name;
+        $('bannerChSub').textContent = eps.length ? `${getProgramTitle(eps[0].program_id)} • ح ${eps[0].episode_number}` : (target.is_live_channel ? 'قناة البث المباشر' : 'جاري التحميل...');
+        $('channelBannerOSD').classList.remove('hidden');
+        clearTimeout(bannerTimer);
+        bannerTimer = setTimeout(() => $('channelBannerOSD').classList.add('hidden'), 3500);
+
+        renderChannelStrip();
+        renderPlayer();
+      }
+
+      function stepChannel(delta) {
+        const vis = getVisibleChannels();
+        if (!vis.length) return;
+        const idx = vis.findIndex(c => c.id === state.activeChannelId);
+        const nextIdx = (idx + delta + vis.length) % vis.length;
+        switchChannel(vis[nextIdx].id);
+      }
+
+      function handleNumericKey(digit) {
+        blinkIR();
+        playClickTone(720, 0.04);
+        state.digitBuffer = (state.digitBuffer + digit).slice(-2);
+        $('bannerChBadge').textContent = `CH ${state.digitBuffer}_`;
+        $('bannerChTitle').textContent = 'إدخال رقم القناة المباشر';
+        $('bannerChSub').textContent = 'جاري الضبط...';
+        $('channelBannerOSD').classList.remove('hidden');
+
+        clearTimeout(state.digitTimer);
+        state.digitTimer = setTimeout(() => {
+          const num = parseInt(state.digitBuffer, 10);
+          state.digitBuffer = '';
+          const match = getVisibleChannels().find(c => c.channel_number === num);
+          if (match) {
+            switchChannel(match.id);
+          } else {
+            $('channelBannerOSD').classList.add('hidden');
+            showToast(`القناة رقم ${num} غير متاحة`);
+          }
+        }, 900);
+      }
+
+      // ==================== POWER, VOLUME, PLAYBACK, INTROS ====================
+      function togglePower() {
+        blinkIR();
+        playClickTone(state.poweredOn ? 260 : 480, 0.08);
+        state.poweredOn = !state.poweredOn;
+        $('tvScreenWrap').classList.toggle('tv-powered-off', !state.poweredOn);
+        $('tvStandbyLayer').classList.toggle('hidden', state.poweredOn);
+        $('tvPowerLED').className = state.poweredOn
+          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34D399]'
+          : 'w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_#EF4444]';
+        $('tvStatusLabel').textContent = state.poweredOn ? 'ON AIR • MIRAI SMART TV 4K' : 'STANDBY MODE';
+        const vid = $('html5Video');
+        if (!state.poweredOn) vid.pause();
+        else if (state.isPlaying && !vid.classList.contains('hidden')) vid.play().catch(() => {});
+      }
+
+      let volOsdTimer = null;
+      function setVolume(val) {
+        state.volume = Math.max(0, Math.min(100, val));
+        if (state.volume > 0) state.isMuted = false;
+        $('ctrlVolumeSlider').value = state.volume;
+        const vid = $('html5Video');
+        vid.volume = state.isMuted ? 0 : state.volume / 100;
+        $('volumeOSDFill').style.height = (state.isMuted ? 0 : state.volume) + '%';
+        $('volumeOSDText').textContent = state.isMuted ? 'كتم' : `${state.volume}%`;
+        $('volumeOSD').classList.remove('hidden');
+        clearTimeout(volOsdTimer);
+        volOsdTimer = setTimeout(() => $('volumeOSD').classList.add('hidden'), 1800);
+        blinkIR();
+      }
+
+      function toggleMute() {
+        state.isMuted = !state.isMuted;
+        const vid = $('html5Video');
+        vid.volume = state.isMuted ? 0 : state.volume / 100;
+        $('volumeOSDFill').style.height = (state.isMuted ? 0 : state.volume) + '%';
+        $('volumeOSDText').textContent = state.isMuted ? 'كتم' : `${state.volume}%`;
+        $('volumeOSD').classList.remove('hidden');
+        clearTimeout(volOsdTimer);
+        volOsdTimer = setTimeout(() => $('volumeOSD').classList.add('hidden'), 1800);
+        showToast(state.isMuted ? 'تم كتم الصوت' : `الصوت: ${state.volume}%`);
+      }
+
+      function setPlaying(playing) {
+        state.isPlaying = playing;
+        const vid = $('html5Video');
+        if (!vid.classList.contains('hidden')) {
+          if (playing) vid.play().catch(() => {});
+          else vid.pause();
+        }
+        $('ctrlPlayIcon').setAttribute('data-lucide', playing ? 'pause' : 'play');
+        if (window.lucide) lucide.createIcons();
+        showToast(playing ? 'تم استئناف التشغيل' : 'تم الإيقاف المؤقت');
+      }
+
+      let introSequenceTimer = null;
+      function playIntroSequence(onComplete) {
+        const enabled = state.intros.filter(i => i.is_enabled);
+        if (!enabled.length) {
+          if (onComplete) onComplete();
+          return;
+        }
+        let idx = 0;
+        const overlay = $('introOverlay');
+        overlay.classList.remove('hidden');
+
+        function showStep() {
+          if (idx >= enabled.length) {
+            overlay.classList.add('hidden');
+            if (onComplete) onComplete();
+            return;
+          }
+          const item = enabled[idx];
+          $('introTypeBadge').textContent = item.intro_type === 'channel' ? 'مقدمة القناة' : (item.intro_type === 'program' ? 'مقدمة البرنامج' : 'فاصل تلفزيوني');
+          $('introTitleText').textContent = item.title;
+          $('introCaptionText').textContent = item.caption || state.settings.slogan_ar;
+          clearTimeout(introSequenceTimer);
+          introSequenceTimer = setTimeout(() => {
+            idx++;
+            showStep();
+          }, (item.duration || 3) * 1000);
+        }
+        showStep();
+      }
+
+      function skipIntroSequence() {
+        clearTimeout(introSequenceTimer);
+        $('introOverlay').classList.add('hidden');
+      }
+
+      function toggleFullscreen() {
+        const el = $('tvScreenWrap');
+        if (!document.fullscreenElement) {
+          (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+        } else {
+          (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document);
+        }
+      }
+
+      // ==================== EPG & SEARCH MODALS ====================
+      function renderEPG() {
+        const list = $('epgList');
+        const rows = state.schedules.filter(s => s.day_scope === state.epgTab);
+        const statusMeta = {
+          live: { label: 'مباشر', cls: 'bg-red-600 text-white' },
+          airing: { label: 'يعرض الآن', cls: 'bg-emerald-500 text-slate-950' },
+          upcoming: { label: 'قادم', cls: 'bg-amber-400/20 text-amber-200 border border-amber-300/35' },
+          ended: { label: 'انتهى', cls: 'bg-white/10 text-slate-400' }
+        };
+        list.innerHTML = rows.map(r => {
+          const ch = state.channels.find(c => c.id === r.channel_id);
+          const st = statusMeta[r.status] || statusMeta.upcoming;
+          return `
+            <div class="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 p-3.5 flex flex-wrap items-center justify-between gap-3 transition">
+              <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-xl text-xs font-black text-slate-950" style="background:${ch ? ch.accent_color : '#E5B85C'}">CH ${ch ? String(ch.channel_number).padStart(2, '0') : '--'}</span>
+                <div>
+                  <div class="text-sm font-extrabold text-white">${r.program_title} <span class="text-pink-300 text-xs">(ح ${r.ep})</span></div>
+                  <div class="text-xs text-slate-300">${ch ? ch.name : ''} • ${r.time} • نمط العرض: ${r.mode}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-black ${st.cls}">${st.label}</span>
+                <button type="button" data-epg-ch="${r.channel_id}" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black cursor-pointer">مشاهدة</button>
+              </div>
+            </div>
+          `;
+        }).join('') || '<p class="text-center text-slate-400 text-sm py-8">لا توجد برامج مجدولة في هذا التبويب.</p>';
+
+        list.querySelectorAll('[data-epg-ch]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            $('epgModal').classList.add('hidden');
+            switchChannel(Number(btn.dataset.epgCh));
+          });
+        });
+      }
+
+      function populateSearchFilters() {
+        $('srchChannel').innerHTML = '<option value="">كل القنوات</option>' +
+          getVisibleChannels().map(c => `<option value="${c.id}">CH ${String(c.channel_number).padStart(2, '0')} — ${c.name}</option>`).join('');
+        $('srchTokkatsu').innerHTML = '<option value="">كل تصنيفات التوكاتسو</option>' +
+          state.tokkatsuCategories.map(t => `<option value="${t}">${t}</option>`).join('');
+        $('srchSkill').innerHTML = '<option value="">كل المهارات</option>' +
+          state.allSkills.map(s => `<option value="${s}">${s}</option>`).join('');
+      }
+
+      function renderSearchResults() {
+        const q = ($('srchQuery').value || '').trim().toLowerCase();
+        const chId = $('srchChannel').value;
+        const tok = $('srchTokkatsu').value;
+        const skill = $('srchSkill').value;
+        const favOnly = $('srchFavOnly').checked;
+
+        const matches = getPublicEpisodes().filter(ep => {
+          if (chId && String(ep.channel_id) !== chId) return false;
+          if (tok && ep.tokkatsu_category !== tok && !(ep.tokkatsu_philosophy || '').includes(tok)) return false;
+          if (skill && !(ep.targeted_skills || []).includes(skill) && !(ep.observed_skills || []).includes(skill)) return false;
+          if (favOnly && !state.favorites.includes(ep.id)) return false;
+          if (q) {
+            const hay = `${ep.title} ${getProgramTitle(ep.program_id)} ${ep.class_name} ${ep.grade_level} ${ep.presenter_name} ${ep.activity_type} ${ep.episode_number} ${ep.objective}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        $('srchResultCount').textContent = `عدد الحلقات المطابقة: ${matches.length}`;
+        const container = $('searchResultsList');
+        container.innerHTML = matches.map(ep => {
+          const ch = state.channels.find(c => c.id === ep.channel_id);
+          return `
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded-lg text-[10px] font-black text-slate-950" style="background:${ch ? ch.accent_color : '#E5B85C'}">CH ${ch ? String(ch.channel_number).padStart(2, '0') : '--'} • ${ch ? ch.name : ''}</span>
+                  <span class="text-[11px] text-slate-400">${ep.air_date}</span>
+                </div>
+                <h4 class="text-sm font-black text-white">${ep.title}</h4>
+                <p class="text-xs text-pink-200 mt-0.5">${getProgramTitle(ep.program_id)} (ح ${ep.episode_number}) • ${ep.class_name}</p>
+                <p class="text-[11px] text-slate-300 mt-1 line-clamp-2">الهدف: ${ep.objective}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                <span class="text-[10px] px-2 py-0.5 rounded bg-pink-500/20 text-pink-200 font-bold">${ep.tokkatsu_category}</span>
+                <button type="button" data-play-ep="${ep.id}" data-play-ch="${ep.channel_id}" class="px-3 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black cursor-pointer">تشغيل الآن</button>
+              </div>
+            </div>
+          `;
+        }).join('') || '<p class="col-span-full text-center text-slate-400 py-8 text-sm">لا توجد حلقات مطابقة لخيارات البحث الحالية.</p>';
+
+        container.querySelectorAll('[data-play-ep]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            $('searchModal').classList.add('hidden');
+            state.activeChannelId = Number(btn.dataset.playCh);
+            state.activeEpisodeId = Number(btn.dataset.playEp);
+            renderChannelStrip();
+            renderPlayer();
+            showToast('تم تشغيل الحلقة من الأرشيف');
+          });
+        });
+      }
+
+      // ==================== VISUAL IDENTITY APPLIER ====================
+      function applyVisualIdentity() {
+        const s = state.settings;
+        $('splashTitleEn').textContent = s.tv_name_en;
+        $('splashTitleAr').textContent = s.tv_name_ar;
+        $('splashSlogan').textContent = `«${s.slogan_ar}»`;
+        $('headerShortName').textContent = s.short_name;
+        $('headerArName').textContent = s.tv_name_ar;
+        $('headerSlogan').textContent = s.slogan_ar;
+
+        ['splashLogoImg', 'headerLogoImg', 'osdLogoWatermark', 'standbyLogoImg', 'introLogoImg', 'adminLoginLogoImg'].forEach(id => {
+          if ($(id)) $(id).src = s.logo_url || DEFAULT_LOGO;
+        });
+        $('studioBackdrop').style.backgroundImage = `url('${s.studio_bg_url || DEFAULT_BG}')`;
+
+        const frame = $('tvFrameOuter');
+        frame.className = s.tv_frame_style === 'gold-frame' ? 'tv-frame-gold' : (s.tv_frame_style === 'minimal-glass' ? 'tv-frame-glass' : 'tv-frame-3d');
+        $('remoteBodyEl').classList.toggle('sakura-edition', s.remote_style === 'sakura-edition');
+      }
+
+      // ==================== BROADCAST CONTROL ROOM (ADMIN) ====================
+      function logAuditLocal(action) {
+        const now = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        state.auditLogs.unshift({ time: now, user: state.currentUser ? state.currentUser.username : 'admin', action });
+      }
+
+      function canManageContent() {
+        return state.currentUser && ['Super Admin', 'Content Manager'].includes(state.currentUser.role_name);
+      }
+      function isSuperAdmin() {
+        return state.currentUser && state.currentUser.role_name === 'Super Admin';
+      }
+
+      function renderAdminTab() {
+        const pane = $('adminTabContent');
+        const tab = state.adminTab;
+        document.querySelectorAll('.admin-nav-btn').forEach(b => {
+          const active = b.dataset.adminTab === tab;
+          b.className = `admin-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 cursor-pointer ${active ? 'bg-amber-400 text-slate-950' : 'hover:bg-white/10 text-slate-200'}`;
+        });
+
+        if (tab === 'dashboard') {
+          const pubCount = state.episodes.filter(e => e.status === 'published').length;
+          const draftCount = state.episodes.filter(e => e.status !== 'published').length;
+          pane.innerHTML = `
+            <h2 class="text-lg font-black text-amber-300 mb-4">لوحة المتابعة العامة لغرفة البث</h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4"><div class="text-xs text-slate-400">إجمالي القنوات</div><div class="text-3xl font-black text-white mt-1">${state.channels.length}</div></div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4"><div class="text-xs text-slate-400">إجمالي البرامج</div><div class="text-3xl font-black text-amber-300 mt-1">${state.programs.length}</div></div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4"><div class="text-xs text-slate-400">الحلقات المنشورة</div><div class="text-3xl font-black text-emerald-300 mt-1">${pubCount}</div></div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4"><div class="text-xs text-slate-400">مسودات / غير منشورة</div><div class="text-3xl font-black text-pink-300 mt-1">${draftCount}</div></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <h3 class="text-sm font-extrabold text-white mb-2">حالة البث المباشر (CH 10)</h3>
+                <p class="text-xs text-slate-300 mb-1">${state.liveStream.event_title}</p>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${state.liveStream.status === 'live' ? 'bg-red-600 text-white' : 'bg-amber-400/20 text-amber-200'}">الحالة: ${state.liveStream.status}</span>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <h3 class="text-sm font-extrabold text-white mb-2">آخر الحلقات المضافة</h3>
+                <ul class="space-y-1.5 text-xs text-slate-300">
+                  ${state.episodes.slice(-4).reverse().map(e => `<li class="flex justify-between"><span>ح ${e.episode_number}: ${e.title}</span><span class="text-amber-300">${e.status}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          `;
+        } else if (tab === 'channels') {
+          pane.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h2 class="text-lg font-black text-amber-300">إدارة القنوات التلفزيونية</h2>
+              ${canManageContent() ? '<span class="text-xs text-emerald-300">صلاحية التعديل مفعلة</span>' : '<span class="text-xs text-red-300">وضع القراءة فقط لهذا الدور</span>'}
+            </div>
+            ${canManageContent() ? `
+            <form id="addChannelForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mb-5 p-3.5 rounded-2xl bg-black/30 border border-white/10">
+              <input id="newChNum" type="number" min="1" max="99" required placeholder="رقم القناة (مثل 13)" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white" />
+              <input id="newChName" type="text" required placeholder="اسم القناة الجديدة" class="sm:col-span-2 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white" />
+              <div class="flex gap-2">
+                <input id="newChColor" type="color" value="#38BDF8" class="w-10 h-9 rounded-lg bg-transparent cursor-pointer" />
+                <button type="submit" class="flex-1 rounded-xl bg-amber-400 text-slate-950 font-black text-xs cursor-pointer">إضافة قناة</button>
+              </div>
+            </form>` : ''}
+            <div class="space-y-2">
+              ${state.channels.sort((a, b) => a.channel_number - b.channel_number).map(ch => `
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded-lg font-black text-slate-950" style="background:${ch.accent_color}">CH ${String(ch.channel_number).padStart(2, '0')}</span>
+                    <span class="font-extrabold text-white">${ch.name}</span>
+                    ${ch.is_demo ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-400">تجريبي</span>' : ''}
+                  </div>
+                  ${canManageContent() ? `
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-toggle-ch="${ch.id}" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer">${ch.is_visible ? 'إخفاء' : 'إظهار'}</button>
+                    <button type="button" data-del-ch="${ch.id}" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-200 cursor-pointer">حذف</button>
+                  </div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          `;
+          if ($('addChannelForm')) {
+            $('addChannelForm').addEventListener('submit', (e) => {
+              e.preventDefault();
+              const num = Number($('newChNum').value);
+              const name = $('newChName').value.trim();
+              if (state.channels.some(c => c.channel_number === num)) return showToast('رقم القناة مستخدم بالفعل');
+              state.channels.push({ id: Date.now(), channel_number: num, name, accent_color: $('newChColor').value, is_visible: true, is_default: false, is_live_channel: false, is_demo: false });
+              logAuditLocal(`إضافة قناة CH ${num} — ${name}`);
+              renderChannelStrip();
+              renderAdminTab();
+              showToast('تمت إضافة القناة بنجاح وظهرت فورًا للمشاهدين');
+            });
+          }
+          pane.querySelectorAll('[data-toggle-ch]').forEach(b => b.addEventListener('click', () => {
+            const c = state.channels.find(x => x.id === Number(b.dataset.toggleCh));
+            if (c) { c.is_visible = !c.is_visible; logAuditLocal(`تغيير ظهور قناة ${c.name}`); renderChannelStrip(); renderAdminTab(); }
+          }));
+          pane.querySelectorAll('[data-del-ch]').forEach(b => b.addEventListener('click', () => {
+            const id = Number(b.dataset.delCh);
+            state.channels = state.channels.filter(x => x.id !== id);
+            logAuditLocal(`حذف قناة #${id}`);
+            renderChannelStrip(); renderAdminTab(); showToast('تم حذف القناة');
+          }));
+        } else if (tab === 'episodes') {
+          pane.innerHTML = `
+            <h2 class="text-lg font-black text-amber-300 mb-3">إدارة البرامج والحلقات والبيانات التربوية</h2>
+            ${canManageContent() ? `
+            <form id="addEpisodeForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5 p-4 rounded-2xl bg-black/30 border border-white/10 text-xs">
+              <select id="epChId" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
+                ${state.channels.filter(c => !c.is_live_channel).map(c => `<option value="${c.id}">CH ${c.channel_number} — ${c.name}</option>`).join('')}
+              </select>
+              <input id="epNum" type="text" value="02" required placeholder="رقم الحلقة" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epTitle" type="text" required placeholder="عنوان الحلقة" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epClass" type="text" required placeholder="اسم الفصل (مثل 4/ب)" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epGrade" type="text" required placeholder="الصف الدراسي" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epPresenter" type="text" required placeholder="اسم المذيع" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epObjective" type="text" required placeholder="هدف الحلقة التربوي" class="sm:col-span-2 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <select id="epTokCat" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
+                ${state.tokkatsuCategories.map(t => `<option value="${t}">${t}</option>`).join('')}
+              </select>
+              <input id="epTokText" type="text" required placeholder="فلسفة التوكاتسو المرتبطة بالحلقة" class="sm:col-span-3 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <select id="epVideoType" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
+                <option value="demo">عرض استوديو مدمج (Demo)</option>
+                <option value="mp4">فيديو مرفوع من الهاتف / MP4 / MOV</option>
+                <option value="youtube">رابط YouTube</option>
+                <option value="vimeo">رابط Vimeo</option>
+                <option value="hls">بث HLS (.m3u8)</option>
+              </select>
+              <input id="epVideoUrl" type="text" placeholder="رابط الفيديو أو يُملأ تلقائيًا بعد الرفع من الهاتف" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <select id="epStatus" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
+                <option value="published">منشور ومعتمد للجمهور</option>
+                <option value="draft">مسودة (مخفي عن المشاهد)</option>
+              </select>
+              <div class="sm:col-span-3 rounded-2xl bg-gradient-to-l from-amber-500/10 via-pink-500/10 to-slate-900/80 border border-dashed border-amber-400/45 p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 text-amber-300 font-extrabold">
+                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+                    <span>رفع فيديو طويل مباشرة من الهاتف أو الجهاز (MP4 / MOV / WebM — حتى 2 جيجابايت)</span>
+                  </div>
+                  <span id="epUploadMeta" class="text-[11px] text-pink-200 font-bold">يدعم الفيديوهات الطويلة (ساعة فأكثر) بالرفع المجزأ</span>
+                </div>
+                <label class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/40 text-amber-200 font-black cursor-pointer transition">
+                  <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                  <span>اختر فيديو من معرض الهاتف أو الملفات</span>
+                  <input id="epVideoFile" type="file" accept="video/*,.mp4,.mov,.webm,.m4v" class="hidden" />
+                </label>
+                <input id="epDetectedDuration" type="hidden" value="240" />
+                <div id="epUploadProgressWrap" class="hidden space-y-1">
+                  <div class="flex justify-between text-[11px] text-slate-200 font-bold">
+                    <span id="epUploadStatusText">جاري تجهيز الفيديو...</span>
+                    <span id="epUploadPct">0%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div id="epUploadBar" class="h-full bg-gradient-to-l from-amber-400 to-pink-400 transition-all" style="width: 0%;"></div>
+                  </div>
+                  <video id="epUploadPreview" class="hidden w-full max-h-48 rounded-xl bg-black border border-white/15 mt-2 object-contain" controls playsinline webkit-playsinline x5-playsinline></video>
+                </div>
+              </div>
+              <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-2 pt-1">
+                <label class="inline-flex items-center gap-1.5 text-emerald-300 font-bold">
+                  <input id="epConsent" type="checkbox" checked class="accent-emerald-400" />
+                  <span>تم التحقق من موافقة ولي الأمر وإدارة المدرسة للنشر</span>
+                </label>
+                <div class="flex gap-2">
+                  <button id="btnTestVideoUrl" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-bold cursor-pointer">اختبار الرابط</button>
+                  <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 text-slate-950 font-black cursor-pointer">حفظ الحلقة</button>
+                </div>
+              </div>
+            </form>` : ''}
+            <div class="space-y-2">
+              ${state.episodes.map(ep => `
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div>
+                    <div class="font-extrabold text-white">ح ${ep.episode_number}: ${ep.title} <span class="text-slate-400">(${ep.class_name})</span></div>
+                    <div class="text-[11px] text-slate-300">الحالة: <strong class="${ep.status === 'published' ? 'text-emerald-300' : 'text-amber-300'}">${ep.status}</strong> • الاعتماد التربوي: <strong>${ep.approval_status}</strong> • ${ep.is_demo ? 'تجريبي' : 'حقيقي'}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-watch-ep="${ep.id}" data-watch-ch="${ep.channel_id}" class="px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 text-amber-200 font-bold cursor-pointer">تشغيل على الشاشة</button>
+                    <button type="button" data-pub-ep="${ep.id}" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 font-bold cursor-pointer">${ep.status === 'published' && ep.approval_status === 'approved' ? 'تحويل لمسودة' : 'اعتماد ونشر'}</button>
+                    ${canManageContent() ? `<button type="button" data-del-ep="${ep.id}" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-200 cursor-pointer">حذف</button>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          if ($('btnTestVideoUrl')) {
+            $('btnTestVideoUrl').addEventListener('click', () => {
+              const t = $('epVideoType').value;
+              const u = $('epVideoUrl').value.trim();
+              if (t === 'demo') return showToast('وضع الاستوديو المدمج جاهز للتشغيل');
+              if (!u.startsWith('https://') && !u.startsWith('blob:') && !u.startsWith('/uploads/')) return showToast('يرجى إدخال رابط يبدأ بـ https:// أو رفع فيديو من الهاتف');
+              if (t === 'youtube' && !parseYouTubeEmbed(u)) return showToast('رابط YouTube غير صالح للتضمين');
+              if (t === 'vimeo' && !parseVimeoEmbed(u)) return showToast('رابط Vimeo غير صالح للتضمين');
+              showToast('تم التحقق من الرابط بنجاح — جاهز للتشغيل!');
+            });
+          }
+          if ($('epVideoFile')) {
+            $('epVideoFile').addEventListener('change', async (ev) => {
+              const file = ev.target.files[0];
+              if (!file) return;
+              const maxBytes = 2 * 1024 * 1024 * 1024;
+              if (file.size > maxBytes) {
+                showToast('حجم الفيديو يتجاوز 2 جيجابايت');
+                return;
+              }
+              $('epUploadProgressWrap').classList.remove('hidden');
+              $('epUploadBar').style.width = '10%';
+              $('epUploadPct').textContent = '10%';
+              $('epUploadStatusText').textContent = `جاري قراءة الفيديو (${formatBytes(file.size)})...`;
+
+              // Detect real duration cleanly from local file metadata (works for 1-2+ hour videos!)
+              const localUrl = URL.createObjectURL(file);
+              const probe = document.createElement('video');
+              probe.preload = 'metadata';
+              probe.src = localUrl;
+              probe.onloadedmetadata = () => {
+                if (probe.duration && isFinite(probe.duration)) {
+                  const dur = Math.round(probe.duration);
+                  $('epDetectedDuration').value = String(dur);
+                  $('epUploadMeta').textContent = `${file.name} • ${formatBytes(file.size)} • المدة: ${formatTimeSec(dur)}`;
+                }
+              };
+
+              if (state.liveBackend && state.authToken) {
+                try {
+                  const CHUNK_SIZE = 4 * 1024 * 1024; // 4 MB chunks for stable mobile upload
+                  const initRes = await fetch('/api/admin/media/upload/init', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + state.authToken },
+                    body: JSON.stringify({ filename: file.name, mime_type: file.type || 'video/mp4', total_size: file.size, visibility: 'public' })
+                  });
+                  if (!initRes.ok) throw new Error('تعذر بدء جلسة الرفع على الخادم');
+                  const { upload_id } = await initRes.json();
+                  let offset = 0;
+                  while (offset < file.size) {
+                    const slice = file.slice(offset, offset + CHUNK_SIZE);
+                    const fd = new FormData();
+                    fd.append('chunk', slice, 'chunk.part');
+                    const cRes = await fetch(`/api/admin/media/upload/chunk?upload_id=${encodeURIComponent(upload_id)}`, {
+                      method: 'POST', headers: { 'Authorization': 'Bearer ' + state.authToken }, body: fd
+                    });
+                    if (!cRes.ok) throw new Error('انقطع الرفع أثناء إرسال الأجزاء');
+                    offset += slice.size;
+                    const pct = Math.min(98, Math.round((offset / file.size) * 100));
+                    $('epUploadBar').style.width = pct + '%';
+                    $('epUploadPct').textContent = pct + '%';
+                    $('epUploadStatusText').textContent = `جاري الرفع المجزأ (${formatBytes(offset)} / ${formatBytes(file.size)})`;
+                  }
+                  const doneRes = await fetch(`/api/admin/media/upload/complete?upload_id=${encodeURIComponent(upload_id)}`, {
+                    method: 'POST', headers: { 'Authorization': 'Bearer ' + state.authToken }
+                  });
+                  if (!doneRes.ok) throw new Error('تعذر إتمام حفظ الفيديو');
+                  const doneData = await doneRes.json();
+                  $('epVideoType').value = 'mp4';
+                  $('epVideoUrl').value = doneData.url;
+                  $('epUploadBar').style.width = '100%';
+                  $('epUploadPct').textContent = '100%';
+                  $('epUploadStatusText').textContent = 'تم رفع الفيديو الطويل بنجاح على الخادم!';
+                  showToast('تم رفع الفيديو من الهاتف بنجاح');
+                  return;
+                } catch (err) {
+                  $('epUploadStatusText').textContent = err.message;
+                  showToast(err.message);
+                  return;
+                }
+              }
+
+              // Show instant preview right inside Control Room so developer verifies video immediately
+              const prevVid = $('epUploadPreview');
+              if (prevVid) {
+                prevVid.src = localUrl;
+                prevVid.classList.remove('hidden');
+                prevVid.load();
+              }
+              // Offline Canvas Preview Mode: instant zero-wait local playback via ObjectURL
+              $('epVideoType').value = 'mp4';
+              $('epVideoUrl').value = localUrl;
+              $('epUploadBar').style.width = '100%';
+              $('epUploadPct').textContent = '100%';
+              $('epUploadStatusText').textContent = 'جاهز للتشغيل الفوري في المعاينة (يرفع مجزأً حتى 2GB على الخادم)';
+              showToast('تم تجهيز الفيديو من الهاتف — اضغط حفظ الحلقة لتشغيله!');
+            });
+          }
+          if ($('addEpisodeForm')) {
+            $('addEpisodeForm').addEventListener('submit', (e) => {
+              e.preventDefault();
+              const chId = Number($('epChId').value);
+              const prog = state.programs.find(p => p.channel_id === chId) || state.programs[0];
+              const isPub = $('epStatus').value === 'published';
+              const newEp = {
+                id: Date.now(), channel_id: chId, program_id: prog.id,
+                episode_number: $('epNum').value.trim(), title: $('epTitle').value.trim(),
+                class_name: $('epClass').value.trim(), grade_level: $('epGrade').value.trim(),
+                presenter_name: $('epPresenter').value.trim(), crew_names: 'فريق الفصل',
+                activity_type: 'نشاط مدرسي', air_date: new Date().toISOString().slice(0, 10), duration_seconds: Number($('epDetectedDuration').value || 240),
+                objective: $('epObjective').value.trim(), tokkatsu_category: $('epTokCat').value,
+                tokkatsu_philosophy: $('epTokText').value.trim(),
+                targeted_skills: ['التعاون', 'تحمل المسؤولية', 'التواصل'],
+                observed_skills: ['التعاون'], targeted_values: ['الاحترام المتبادل'],
+                educational_impact: 'تم تسجيل النشاط التربوي بنجاح.', impact_indicators: 'مشاركة طلاب الفصل بفاعلية.',
+                video_source_type: $('epVideoType').value, video_url: $('epVideoUrl').value.trim(),
+                status: isPub ? 'published' : 'draft', approval_status: isPub ? 'approved' : 'pending',
+                visibility: 'public', guardian_consent: $('epConsent').checked, is_demo: false
+              };
+              state.episodes.unshift(newEp);
+              logAuditLocal(`إضافة حلقة: ${newEp.title} (${newEp.status})`);
+              if (isPub) {
+                state.activeChannelId = newEp.channel_id;
+                state.activeEpisodeId = newEp.id;
+                state.isPlaying = true;
+                exitAdminToViewer();
+                showToast('تم نشر الحلقة وتشغيلها فورًا على شاشة التلفزيون!');
+              } else {
+                renderAdminTab();
+                showToast('تم حفظ الحلقة كمسودة مخفية عن المشاهدين');
+              }
+            });
+          }
+          pane.querySelectorAll('[data-pub-ep]').forEach(b => b.addEventListener('click', () => {
+            const ep = state.episodes.find(x => x.id === Number(b.dataset.pubEp));
+            if (ep) {
+              const publish = !(ep.status === 'published' && ep.approval_status === 'approved');
+              ep.status = publish ? 'published' : 'draft';
+              ep.approval_status = publish ? 'approved' : 'pending';
+              logAuditLocal(`${publish ? 'نشر واعتماد' : 'إلغاء نشر'} حلقة ${ep.title}`);
+              renderPlayer(); renderAdminTab();
+              showToast(publish ? 'تم اعتماد ونشر الحلقة فورًا' : 'تم تحويل الحلقة لمسودة وإخفاؤها عن المشاهد');
+            }
+          }));
+          pane.querySelectorAll('[data-watch-ep]').forEach(b => b.addEventListener('click', () => {
+            const ep = state.episodes.find(x => x.id === Number(b.dataset.watchEp));
+            if (ep) {
+              ep.status = 'published';
+              ep.approval_status = 'approved';
+              state.activeChannelId = ep.channel_id;
+              state.activeEpisodeId = ep.id;
+              state.isPlaying = true;
+              exitAdminToViewer();
+              showToast(`جاري تشغيل: ${ep.title}`);
+            }
+          }));
+          pane.querySelectorAll('[data-del-ep]').forEach(b => b.addEventListener('click', () => {
+            const id = Number(b.dataset.delEp);
+            state.episodes = state.episodes.filter(x => x.id !== id);
+            logAuditLocal(`حذف حلقة #${id}`);
+            renderPlayer(); renderAdminTab(); showToast('تم حذف الحلقة');
+          }));
+        } else if (tab === 'ticker') {
+          const t = state.ticker;
+          pane.innerHTML = `
+            <h2 class="text-lg font-black text-amber-300 mb-4">إدارة الشريط التلفزيوني المتحرك</h2>
+            <form id="tickerForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <label class="flex items-center gap-2 p-3 rounded-xl bg-white/5"><input id="tkEnabled" type="checkbox" ${t.is_enabled ? 'checked' : ''} class="accent-amber-400" /><span>تفعيل الشريط المتحرك</span></label>
+              <label class="flex items-center gap-2 p-3 rounded-xl bg-white/5"><input id="tkAuto" type="checkbox" ${t.auto_generate ? 'checked' : ''} class="accent-amber-400" /><span>توليد النص تلقائيًا من بيانات الحلقة</span></label>
+              <div class="sm:col-span-2">
+                <label class="block text-slate-300 mb-1">نص مخصص (عند تعطيل التوليد التلقائي)</label>
+                <input id="tkCustom" type="text" value="${t.custom_text}" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              </div>
+              <div>
+                <label class="block text-slate-300 mb-1">سرعة الحركة (ثانية للدورة: ${t.speed_seconds}s)</label>
+                <input id="tkSpeed" type="range" min="10" max="60" value="${t.speed_seconds}" class="w-full accent-amber-400" />
+              </div>
+              <div>
+                <label class="block text-slate-300 mb-1">حجم الخط (${t.font_size_px}px)</label>
+                <input id="tkSize" type="range" min="10" max="18" value="${t.font_size_px}" class="w-full accent-pink-400" />
+              </div>
+              <div>
+                <label class="block text-slate-300 mb-1">لون النص</label>
+                <input id="tkTextColor" type="color" value="${t.text_color}" class="w-16 h-9 rounded cursor-pointer" />
+              </div>
+              <div>
+                <label class="block text-slate-300 mb-1">مدة الظهور</label>
+                <select id="tkMode" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white">
+                  <option value="always" ${t.display_mode === 'always' ? 'selected' : ''}>طوال الحلقة</option>
+                  <option value="start_only" ${t.display_mode === 'start_only' ? 'selected' : ''}>خلال بداية الحلقة فقط</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2 pt-2">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black cursor-pointer">حفظ وتطبيق على الشاشة فورًا</button>
+              </div>
+            </form>
+          `;
+          $('tickerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.ticker.is_enabled = $('tkEnabled').checked;
+            state.ticker.auto_generate = $('tkAuto').checked;
+            state.ticker.custom_text = $('tkCustom').value.trim();
+            state.ticker.speed_seconds = Number($('tkSpeed').value);
+            state.ticker.font_size_px = Number($('tkSize').value);
+            state.ticker.text_color = $('tkTextColor').value;
+            state.ticker.display_mode = $('tkMode').value;
+            logAuditLocal('تحديث إعدادات الشريط التلفزيوني المتحرك');
+            renderPlayer();
+            showToast('تم تحديث الشريط التلفزيوني المتحرك فورًا');
+          });
+        } else if (tab === 'live') {
+          const ls = state.liveStream;
+          pane.innerHTML = `
+            <h2 class="text-lg font-black text-amber-300 mb-4">إدارة البث المباشر (CH 10)</h2>
+            <form id="liveForm" class="space-y-3 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="block text-slate-300 mb-1">اسم الفعالية</label><input id="lvTitle" type="text" value="${ls.event_title}" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" /></div>
+                <div><label class="block text-slate-300 mb-1">المذيع / المقدم</label><input id="lvPres" type="text" value="${ls.presenter_name}" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" /></div>
+                <div><label class="block text-slate-300 mb-1">رابط البث المباشر (HLS / YouTube Live)</label><input id="lvUrl" type="url" value="${ls.stream_url}" placeholder="https://..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" /></div>
+                <div><label class="block text-slate-300 mb-1">حالة البث الإدارية</label>
+                  <select id="lvStatus" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    <option value="scheduled" ${ls.status === 'scheduled' ? 'selected' : ''}>مجدول (شاشة انتظار وعد تنازلي)</option>
+                    <option value="live" ${ls.status === 'live' ? 'selected' : ''}>مباشر الآن (LIVE)</option>
+                    <option value="ended" ${ls.status === 'ended' ? 'selected' : ''}>انتهى البث</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black cursor-pointer">تحديث حالة البث المباشر</button>
+            </form>
+          `;
+          $('liveForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.liveStream.event_title = $('lvTitle').value.trim();
+            state.liveStream.presenter_name = $('lvPres').value.trim();
+            state.liveStream.stream_url = $('lvUrl').value.trim();
+            state.liveStream.status = $('lvStatus').value;
+            logAuditLocal(`تحديث البث المباشر: ${state.liveStream.status}`);
+            renderChannelStrip(); renderPlayer();
+            showToast('تم تحديث إعدادات البث المباشر');
+          });
+        } else if (tab === 'intros') {
+          pane.innerHTML = `
+            <h2 class="text-lg font-black text-amber-300 mb-4">إدارة المقدمات والفواصل التلفزيونية</h2>
+            <p class="text-xs text-slate-300 mb-4">التسلسل الافتراضي: مقدمة القناة ← مقدمة البرنامج ← الفاصل التلفزيوني ← الحلقة</p>
+            <div class="space-y-2.5">
+              ${state.intros.map(item => `
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 flex items-center justify-between gap-2 text-xs">
+                  <div>
+                    <div class="font-extrabold text-white">${item.title}</div>
+                    <div class="text-slate-400">${item.caption} • المدة: ${item.duration} ثوانٍ</div>
+                  </div>
+                  <button type="button" data-toggle-intro="${item.id}" class="px-3 py-1.5 rounded-xl font-bold cursor-pointer ${item.is_enabled ? 'bg-emerald-500/20 text-emerald-200' : 'bg-white/10 text-slate-400'}">${item.is_enabled ? 'مفعّل' : 'معطّل'}</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          pane.querySelectorAll('[data-toggle-intro]').forEach(b => b.addEventListener('click', () => {
+            const it = state.intros.find(x => x.id === Number(b.dataset.toggleIntro));
+            if (it) { it.is_enabled = !it.is_enabled; logAuditLocal(`تعديل حالة المقدمة/الفاصل: ${it.title}`); renderAdminTab(); }
+          }));
+        } else if (tab === 'identity') {
+          const s = state.settings;
+          pane.innerHTML = `
+            <h2 class="text-lg font-black text-amber-300 mb-4">إدارة الهوية البصرية للمنصة</h2>
+            ${!isSuperAdmin() ? '<p class="text-xs text-red-300 mb-3">تعديل الهوية البصرية مقتصر على Super Admin.</p>' : ''}
+            <form id="identityForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div><label class="block text-slate-300 mb-1">اسم التلفزيون بالعربية</label><input id="idNameAr" type="text" value="${s.tv_name_ar}" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" /></div>
+              <div><label class="block text-slate-300 mb-1">اسم التلفزيون بالإنجليزية</label><input id="idNameEn" type="text" value="${s.tv_name_en}" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" /></div>
+              <div class="sm:col-span-2"><label class="block text-slate-300 mb-1">الشعار النصي الرسمي</label><input id="idSlogan" type="text" value="${s.slogan_ar}" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" /></div>
+              <div><label class="block text-slate-300 mb-1">شكل إطار التلفزيون</label>
+                <select id="idFrame" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white">
+                  <option value="cinematic-3d" ${s.tv_frame_style === 'cinematic-3d' ? 'selected' : ''}>إطار سينمائي ثلاثي الأبعاد</option>
+                  <option value="gold-frame" ${s.tv_frame_style === 'gold-frame' ? 'selected' : ''}>إطار ذهبي فاخر</option>
+                  <option value="minimal-glass" ${s.tv_frame_style === 'minimal-glass' ? 'selected' : ''}>إطار زجاجي Glassmorphism</option>
+                </select>
+              </div>
+              <div><label class="block text-slate-300 mb-1">تصميم الريموت</label>
+                <select id="idRemote" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white">
+                  <option value="obsidian-metallic" ${s.remote_style === 'obsidian-metallic' ? 'selected' : ''}>معدني داكن احترافي</option>
+                  <option value="sakura-edition" ${s.remote_style === 'sakura-edition' ? 'selected' : ''}>إصدار الساكورا</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-slate-300 mb-1">تحديث صورة الشعار الرسمي (اختياري)</label>
+                <input id="idLogoFile" type="file" accept="image/*" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-slate-300" />
+              </div>
+              <div class="sm:col-span-2 pt-2">
+                <button type="submit" ${!isSuperAdmin() ? 'disabled' : ''} class="px-6 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black cursor-pointer disabled:opacity-40">حفظ الهوية البصرية</button>
+              </div>
+            </form>
+          `;
+          $('idLogoFile').addEventListener('change', (ev) => {
+            const f = ev.target.files[0];
+            if (!f) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              state.settings.logo_url = reader.result;
+              applyVisualIdentity();
+              showToast('تم تحديث صورة الشعار');
+            };
+            reader.readAsDataURL(f);
+          });
+          $('identityForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!isSuperAdmin()) return;
+            state.settings.tv_name_ar = $('idNameAr').value.trim();
+            state.settings.tv_name_en = $('idNameEn').value.trim();
+            state.settings.slogan_ar = $('idSlogan').value.trim();
+            state.settings.tv_frame_style = $('idFrame').value;
+            state.settings.remote_style = $('idRemote').value;
+            applyVisualIdentity();
+            logAuditLocal('تحديث الهوية البصرية للمنصة');
+            showToast('تم تطبيق الهوية البصرية الجديدة');
+          });
+        } else if (tab === 'governance') {
+          pane.innerHTML = `
+            <h2 class="text-lg font-black text-amber-300 mb-4">تصنيفات التوكاتسو، الصلاحيات، سجل العمليات والنسخ الاحتياطي</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+                <h3 class="font-extrabold text-pink-300">إضافة تصنيف توكاتسو جديد</h3>
+                <div class="flex gap-2">
+                  <input id="newTokInput" type="text" placeholder="اسم التصنيف الجديد..." class="flex-1 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+                  <button id="btnAddTok" type="button" class="px-4 py-2 rounded-xl bg-pink-400 text-slate-950 font-black cursor-pointer">إضافة</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
+                  ${state.tokkatsuCategories.map(t => `<span class="px-2 py-1 rounded-lg bg-white/8 text-slate-200">${t}</span>`).join('')}
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+                <h3 class="font-extrabold text-emerald-300">النسخ الاحتياطي وسجل العمليات الإدارية</h3>
+                <button id="btnExportBackup" type="button" class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 font-black cursor-pointer">تصدير نسخة احتياطية كاملة (JSON)</button>
+                <div class="space-y-1.5 max-h-40 overflow-y-auto pt-2 border-t border-white/10">
+                  ${state.auditLogs.map(l => `<div class="flex justify-between gap-2 text-[11px] text-slate-300"><span>${l.action}</span><span class="text-slate-500 shrink-0">${l.user} • ${l.time}</span></div>`).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          $('btnAddTok').addEventListener('click', () => {
+            const v = $('newTokInput').value.trim();
+            if (!v || state.tokkatsuCategories.includes(v)) return showToast('أدخل اسمًا جديدًا غير مكرر');
+            state.tokkatsuCategories.push(v);
+            logAuditLocal(`إضافة تصنيف توكاتسو: ${v}`);
+            renderAdminTab(); showToast('تمت إضافة تصنيف التوكاتسو');
+          });
+          $('btnExportBackup').addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), channels: state.channels, programs: state.programs, episodes: state.episodes, ticker: state.ticker, settings: state.settings }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'mirai-tv-backup.json'; a.click();
+            URL.revokeObjectURL(url);
+            logAuditLocal('تصدير نسخة احتياطية JSON');
+            showToast('تم تنزيل النسخة الاحتياطية بنجاح');
+          });
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // ==================== ROUTING & ADMIN LOGIN ====================
+      function openAdminLogin() {
+        $('adminLoginView').classList.remove('hidden');
+        $('loginErrorMsg').classList.add('hidden');
+      }
+
+      function enterAdminRoom(user) {
+        state.currentUser = user;
+        $('adminLoginView').classList.add('hidden');
+        $('splashView').classList.add('hidden');
+        $('tvMainView').classList.add('hidden');
+        $('adminRoomView').classList.remove('hidden');
+        $('adminUserMeta').textContent = `المستخدم: ${user.full_name} (${user.role_name})`;
+        renderAdminTab();
+      }
+
+      function exitAdminToViewer() {
+        $('adminRoomView').classList.add('hidden');
+        $('adminLoginView').classList.add('hidden');
+        $('splashView').classList.add('hidden');
+        $('tvMainView').classList.remove('hidden');
+        renderChannelStrip();
+        renderPlayer();
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      $('btnPowerOnTV').addEventListener('click', () => {
+        $('splashView').classList.add('hidden');
+        $('tvMainView').classList.remove('hidden');
+        startStudioCanvasLoop();
+        renderChannelStrip();
+        renderPlayer();
+        playIntroSequence();
+      });
+
+      $('btnSkipIntro').addEventListener('click', skipIntroSequence);
+      $('btnTapToPlayVideo').addEventListener('click', () => {
+        const vid = $('html5Video');
+        vid.playsInline = true;
+        vid.setAttribute('playsinline', '');
+        vid.setAttribute('webkit-playsinline', '');
+        vid.muted = false;
+        state.isMuted = false;
+        vid.volume = state.volume / 100;
+        vid.play().then(() => {
+          $('btnTapToPlayVideo').classList.add('hidden');
+          state.isPlaying = true;
+        }).catch(() => {
+          vid.muted = true;
+          vid.play().catch(() => {});
+          $('btnTapToPlayVideo').classList.add('hidden');
+        });
+      });
+      $('rcReplayIntro').addEventListener('click', () => playIntroSequence());
+      $('btnWakeTV').addEventListener('click', togglePower);
+      $('rcPower').addEventListener('click', togglePower);
+      $('rcChUp').addEventListener('click', () => stepChannel(1));
+      $('rcChDown').addEventListener('click', () => stepChannel(-1));
+      $('rcVolUp').addEventListener('click', () => setVolume(state.volume + 10));
+      $('rcVolDown').addEventListener('click', () => setVolume(state.volume - 10));
+      $('rcMute').addEventListener('click', toggleMute);
+      $('btnCtrlMute').addEventListener('click', toggleMute);
+      $('ctrlVolumeSlider').addEventListener('input', (e) => setVolume(Number(e.target.value)));
+      $('rcPlay').addEventListener('click', () => setPlaying(true));
+      $('rcPause').addEventListener('click', () => setPlaying(false));
+      $('btnCtrlPlayPause').addEventListener('click', () => setPlaying(!state.isPlaying));
+      $('rcFull').addEventListener('click', toggleFullscreen);
+      $('btnCtrlFullscreen').addEventListener('click', toggleFullscreen);
+      let videoCoverMode = false;
+      $('btnCtrlFit').addEventListener('click', () => {
+        videoCoverMode = !videoCoverMode;
+        const vid = $('html5Video');
+        vid.classList.toggle('object-cover', videoCoverMode);
+        vid.classList.toggle('object-contain', !videoCoverMode);
+        showToast(videoCoverMode ? 'وضع ملء إطار التلفزيون' : 'وضع الاحتواء الكامل داخل الشاشة');
+      });
+
+      $('rcHome').addEventListener('click', () => {
+        const def = getVisibleChannels().find(c => c.is_default) || getVisibleChannels()[0];
+        if (def) switchChannel(def.id);
+      });
+      $('rcBack').addEventListener('click', () => {
+        if (!$('epgModal').classList.contains('hidden')) $('epgModal').classList.add('hidden');
+        else if (!$('searchModal').classList.contains('hidden')) $('searchModal').classList.add('hidden');
+        else if (state.previousChannelId) switchChannel(state.previousChannelId);
+      });
+
+      const toggleInfoFn = () => {
+        state.infoVisible = !state.infoVisible;
+        renderPlayer();
+        showToast(state.infoVisible ? 'تم إظهار المعلومات التربوية والشريط المتحرك' : 'تم إخفاء المعلومات التربوية');
+      };
+      $('rcInfo').addEventListener('click', toggleInfoFn);
+      $('btnCtrlInfo').addEventListener('click', toggleInfoFn);
+
+      $('btnPauseTicker').addEventListener('click', () => {
+        state.tickerPaused = !state.tickerPaused;
+        $('tvTickerTrack').classList.toggle('paused', state.tickerPaused);
+        $('tickerPauseIcon').setAttribute('data-lucide', state.tickerPaused ? 'play' : 'pause');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.querySelectorAll('.rc-digit').forEach(btn => {
+        btn.addEventListener('click', () => handleNumericKey(btn.dataset.digit));
+      });
+
+      // EPG Modal
+      const openEPG = () => { renderEPG(); $('epgModal').classList.remove('hidden'); };
+      $('rcGuide').addEventListener('click', openEPG);
+      $('btnOpenGuideTop').addEventListener('click', openEPG);
+      $('btnCloseEPG').addEventListener('click', () => $('epgModal').classList.add('hidden'));
+      document.querySelectorAll('.epg-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.epgTab = btn.dataset.epgTab;
+          document.querySelectorAll('.epg-tab-btn').forEach(x => {
+            const act = x.dataset.epgTab === state.epgTab;
+            x.className = `epg-tab-btn px-4 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${act ? 'bg-amber-400 text-slate-950' : 'bg-white/10 text-slate-200'}`;
+          });
+          renderEPG();
+        });
+      });
+
+      // Search Modal
+      $('btnOpenSearch').addEventListener('click', () => {
+        populateSearchFilters();
+        renderSearchResults();
+        $('searchModal').classList.remove('hidden');
+      });
+      $('btnCloseSearch').addEventListener('click', () => $('searchModal').classList.add('hidden'));
+      ['srchQuery', 'srchChannel', 'srchTokkatsu', 'srchSkill', 'srchFavOnly'].forEach(id => {
+        $(id).addEventListener('input', renderSearchResults);
+        $(id).addEventListener('change', renderSearchResults);
+      });
+
+      // Episode selector, Favorites, Share, Progress Scrubber
+      $('channelEpisodeSelect').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        state.activeEpisodeId = Number(e.target.value);
+        renderPlayer();
+      });
+      $('ctrlProgress').addEventListener('input', (e) => {
+        const ep = getActiveEpisode();
+        if (!ep) return;
+        const pct = Number(e.target.value) / 100;
+        const vid = $('html5Video');
+        if (!vid.classList.contains('hidden') && vid.duration) {
+          vid.currentTime = pct * vid.duration;
+        } else {
+          state.currentTimeSec = Math.floor(pct * ep.duration_seconds);
+          $('ctrlTimeDisplay').textContent = `${formatTimeSec(state.currentTimeSec)} / ${formatTimeSec(ep.duration_seconds)}`;
+        }
+      });
+      $('btnFavEpisode').addEventListener('click', () => {
+        const ep = getActiveEpisode();
+        if (!ep) return;
+        const idx = state.favorites.indexOf(ep.id);
+        if (idx >= 0) state.favorites.splice(idx, 1);
+        else state.favorites.push(ep.id);
+        try { localStorage.setItem('mirai_favorites', JSON.stringify(state.favorites)); } catch (e) {}
+        renderEducationalCard(ep, null);
+        showToast(idx >= 0 ? 'تمت الإزالة من المفضلة' : 'تمت إضافة الحلقة إلى المفضلة');
+      });
+      $('btnShareEpisode').addEventListener('click', () => {
+        const ep = getActiveEpisode();
+        const shareText = ep ? `شاهد الحلقة ${ep.episode_number}: ${ep.title} على فوزي فياز ميراي تي ڤي` : 'شاهد فوزي فياز ميراي تي ڤي';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = shareText; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        showToast('تم نسخ رابط الحلقة للمشاركة');
+      });
+
+      // Reduced Motion & Mobile Remote
+      $('btnToggleMotion').addEventListener('click', () => {
+        state.reducedMotion = !state.reducedMotion;
+        document.body.classList.toggle('reduced-motion', state.reducedMotion);
+        showToast(state.reducedMotion ? 'تم تقليل المؤثرات الحركية' : 'تم تفعيل المؤثرات السينمائية');
+      });
+      $('btnMobileRemote').addEventListener('click', () => $('remoteDrawer').classList.toggle('hidden'));
+      $('btnCloseMobileRemote').addEventListener('click', () => $('remoteDrawer').classList.add('hidden'));
+
+      // Secret Developer Access: /admin/login, #/admin/login, Ctrl+Shift+A, or hidden 3x tap on header logo
+      let logoTapCount = 0, logoTapTimer = null;
+      $('headerLogoImg').addEventListener('click', () => {
+        logoTapCount++;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 700);
+        if (logoTapCount >= 3) { logoTapCount = 0; openAdminLogin(); }
+      });
+      $('btnCancelAdminLogin').addEventListener('click', () => $('adminLoginView').classList.add('hidden'));
+      $('btnBackToViewer').addEventListener('click', exitAdminToViewer);
+      $('btnAdminLogout').addEventListener('click', () => {
+        state.currentUser = null;
+        state.authToken = null;
+        exitAdminToViewer();
+        showToast('تم تسجيل الخروج من غرفة التحكم');
+      });
+      document.querySelectorAll('.admin-nav-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.adminTab = b.dataset.adminTab;
+          renderAdminTab();
+        });
+      });
+
+      $('adminLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = $('loginUsername').value.trim();
+        const password = $('loginPassword').value;
+        if (!username || password.length < 4) {
+          $('loginErrorMsg').textContent = 'يرجى إدخال اسم المستخدم وكلمة المرور.';
+          $('loginErrorMsg').classList.remove('hidden');
+          return;
+        }
+        // In standalone preview mode, allow role testing; in deployed mode with FastAPI backend, authenticate via /api/auth/login
+        if (state.liveBackend) {
+          try {
+            const res = await fetch('/api/auth/login', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ username, password })
+            });
+            if (!res.ok) throw new Error('بيانات الدخول غير صحيحة');
+            const data = await res.json();
+            state.authToken = data.token;
+            enterAdminRoom(data.user);
+            return;
+          } catch (err) {
+            $('loginErrorMsg').textContent = err.message;
+            $('loginErrorMsg').classList.remove('hidden');
+            return;
+          }
+        }
+        enterAdminRoom({ username, full_name: username, role_name: 'Super Admin' });
+        showToast('تم فتح غرفة التحكم بصلاحية المبرمج (Super Admin)');
+      });
+
+      // Keyboard & Smart TV Remote Navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          openAdminLogin();
+          return;
+        }
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (!$('tvMainView').classList.contains('hidden')) {
+          if (e.key >= '0' && e.key <= '9') handleNumericKey(e.key);
+          else if (e.key === 'ArrowUp') { e.preventDefault(); stepChannel(1); }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); stepChannel(-1); }
+          else if (e.key === 'ArrowRight') setVolume(state.volume + 10);
+          else if (e.key === 'ArrowLeft') setVolume(state.volume - 10);
+          else if (e.key === ' ') { e.preventDefault(); setPlaying(!state.isPlaying); }
+          else if (e.key.toLowerCase() === 'm') toggleMute();
+          else if (e.key.toLowerCase() === 'i') toggleInfoFn();
+          else if (e.key.toLowerCase() === 'g') openEPG();
+          else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+          else if (e.key === 'Escape') {
+            $('epgModal').classList.add('hidden');
+            $('searchModal').classList.add('hidden');
+          }
+        }
+      });
+
+      // ==================== BOOTSTRAP ====================
+      initSakura();
+      applyVisualIdentity();
+      updateCairoClock();
+      setInterval(updateCairoClock, 1000);
+      startPlaybackTick();
+      if (window.lucide) lucide.createIcons();
+
+      // Check URL route /admin/login or #/admin/login
+      if (window.location.pathname === '/admin/login' || window.location.hash === '#/admin/login') {
+        $('splashView').classList.add('hidden');
+        $('tvMainView').classList.remove('hidden');
+        openAdminLogin();
+      }
+    })();
+  </script>
+</body>
+</html>
