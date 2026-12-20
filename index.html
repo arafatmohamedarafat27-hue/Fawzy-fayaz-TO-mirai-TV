@@ -926,8 +926,20 @@
       }
 
       async function syncStateToSupabase() {
-        if (!sbClient) return;
+        if (!sbClient) {
+          showToast('تنبيه: لم يتم تفعيل الاتصال بـ Supabase في هذه النسخة.');
+          return;
+        }
         try {
+          const { data: sessData, error: sessErr } = await sbClient.auth.getSession();
+          if (sessErr || !sessData || !sessData.session || !sessData.session.user) {
+            showToast('تنبيه: أنت غير مسجّل دخول في Supabase — افتح لوحة المبرمج وسجّل الدخول أولًا.');
+            return;
+          }
+          const settingsToSave = Object.assign({}, state.settings);
+          if (settingsToSave.logo_url === DEFAULT_LOGO) delete settingsToSave.logo_url;
+          if (settingsToSave.studio_bg_url === DEFAULT_BG) delete settingsToSave.studio_bg_url;
+
           const payload = {
             channels: state.channels,
             programs: state.programs,
@@ -937,11 +949,33 @@
             intros: state.intros,
             schedules: state.schedules,
             tokkatsuCategories: state.tokkatsuCategories,
-            settings: state.settings
+            settings: settingsToSave
           };
-          const { error } = await sbClient.from('mirai_state').upsert({ id: 1, payload, updated_at: new Date().toISOString() });
-          if (error) showToast('تنبيه: تعذر الحفظ في Supabase — تأكد من تسجيل الدخول');
-        } catch (e) {}
+          const { error } = await sbClient.from('mirai_state').upsert({
+            id: 1,
+            payload,
+            updated_at: new Date().toISOString(),
+            updated_by: sessData.session.user.id
+          });
+          if (error) {
+            const rawMsg = (error.message || '').trim();
+            const low = rawMsg.toLowerCase();
+            if (low.includes('mirai_state') && (low.includes('does not exist') || low.includes('schema cache') || low.includes('could not find'))) {
+              showToast('خطأ Supabase: جدول mirai_state غير موجود — نفّذ ملف supabase_setup.sql داخل SQL Editor ثم اضغط Run.');
+            } else if (low.includes('row-level security') || low.includes('permission denied') || error.code === '42501') {
+              showToast('خطأ صلاحيات (RLS): تأكد من تسجيل الدخول بحساب المبرمج وتنفيذ سياسات supabase_setup.sql.');
+            } else if (low.includes('jwt') || low.includes('expired')) {
+              showToast('انتهت جلسة الدخول — سجّل خروج ثم ادخل بحساب المبرمج مرة أخرى.');
+            } else {
+              showToast('تعذر الحفظ في Supabase: ' + (rawMsg || error.code || 'خطأ غير معروف'));
+            }
+            console.error('Supabase sync error:', error);
+          }
+        } catch (e) {
+          const msg = e && e.message ? e.message : '';
+          showToast('تعذر الاتصال بـ Supabase: ' + (msg || 'تحقق من الإنترنت أو أن المشروع غير متوقف (Paused).'));
+          console.error('Supabase sync exception:', e);
+        }
       }
 
 
@@ -2790,13 +2824,24 @@
       $('btnMobileRemote').addEventListener('click', () => $('remoteDrawer').classList.toggle('hidden'));
       $('btnCloseMobileRemote').addEventListener('click', () => $('remoteDrawer').classList.add('hidden'));
 
-      // Secret Developer Access: /admin/login, #/admin/login, Ctrl+Shift+A, or hidden 3x tap on header logo
-      let logoTapCount = 0, logoTapTimer = null;
-      $('headerLogoImg').addEventListener('click', () => {
-        logoTapCount++;
-        clearTimeout(logoTapTimer);
-        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 700);
-        if (logoTapCount >= 3) { logoTapCount = 0; openAdminLogin(); }
+      // Secret Developer Access: ?admin=1, #admin, #/admin/login, Ctrl+Shift+A, 3x tap OR 1.5s long-press on either logo
+      let logoTapCount = 0, logoTapTimer = null, holdTimer = null;
+      ['headerLogoImg', 'splashLogoImg', 'headerShortName'].forEach(id => {
+        const el = $(id);
+        if (!el) return;
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', () => {
+          logoTapCount++;
+          clearTimeout(logoTapTimer);
+          logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1400);
+          if (logoTapCount >= 3) { logoTapCount = 0; openAdminLogin(); }
+        });
+        el.addEventListener('touchstart', () => {
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(() => openAdminLogin(), 1500);
+        }, { passive: true });
+        el.addEventListener('touchend', () => clearTimeout(holdTimer));
+        el.addEventListener('touchmove', () => clearTimeout(holdTimer));
       });
       $('btnCancelAdminLogin').addEventListener('click', () => $('adminLoginView').classList.add('hidden'));
       $('btnBackToViewer').addEventListener('click', exitAdminToViewer);
@@ -2827,7 +2872,13 @@
         if (sbClient) {
           try {
             const { data, error } = await sbClient.auth.signInWithPassword({ email: username, password });
-            if (error || !data.user) throw new Error('البريد الإلكتروني أو كلمة المرور غير صحيحة في Supabase');
+            if (error || !data.user) {
+              const msg = (error && error.message) ? error.message.toLowerCase() : '';
+              if (msg.includes('not confirmed')) {
+                throw new Error('البريد الإلكتروني غير مفعّل: افتح Supabase -> Authentication -> Users واضغط Confirm على حسابك.');
+              }
+              throw new Error('تأكد من البريد الإلكتروني وكلمة المرور المنشأين في Supabase -> Authentication -> Users.');
+            }
             enterAdminRoom({ username: data.user.email, full_name: 'المبرمج (Super Admin)', role_name: 'Super Admin' });
             showToast('تم تسجيل الدخول الآمن عبر Supabase');
             return;
@@ -2878,12 +2929,18 @@
       startPlaybackTick();
       if (window.lucide) lucide.createIcons();
 
-      // Check URL route /admin/login or #/admin/login
-      if (window.location.pathname === '/admin/login' || window.location.hash === '#/admin/login') {
-        $('splashView').classList.add('hidden');
-        $('tvMainView').classList.remove('hidden');
-        openAdminLogin();
+      // Check URL route ?admin=1, #admin, #/admin/login, or /admin/login (works on GitHub Pages & Netlify without 404)
+      function checkAdminRoute() {
+        const q = new URLSearchParams(window.location.search);
+        const h = window.location.hash;
+        if (q.get('admin') === '1' || h === '#admin' || h === '#/admin/login' || window.location.pathname === '/admin/login') {
+          $('splashView').classList.add('hidden');
+          $('tvMainView').classList.remove('hidden');
+          openAdminLogin();
+        }
       }
+      checkAdminRoute();
+      window.addEventListener('hashchange', checkAdminRoute);
     })();
   </script>
 </body>
