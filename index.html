@@ -368,7 +368,7 @@
                     <span>اضغط لتشغيل الفيديو بالصوت</span>
                   </button>
                   <!-- Real YouTube / Vimeo Embed -->
-                  <iframe id="embedIframe" class="hidden w-full h-full border-0" allow="autoplay; fullscreen; picture-in-picture"></iframe>
+                  <iframe id="embedIframe" class="hidden w-full h-full border-0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                   <!-- Interactive Broadcast Studio Player (for Demo Episodes & Live Waiting Room) -->
                   <div id="broadcastCanvasStage" class="w-full h-full relative flex flex-col items-center justify-center overflow-hidden">
                     <canvas id="studioCanvas" class="absolute inset-0 w-full h-full"></canvas>
@@ -1280,7 +1280,8 @@
         intros: [
           { id: 1, title: 'مقدمة فوزي فياز ميراي تي ڤي الرسمية', intro_type: 'channel', caption: 'كل فصل حكاية.. وكل حلقة إبداع.. ومستقبل نصنعه معًا', duration: 4, is_enabled: true },
           { id: 2, title: 'مقدمة البرنامج التربوي', intro_type: 'program', caption: 'نربط كل نشاط مدرسي بهدفه التربوي وفلسفة التوكاتسو', duration: 3, is_enabled: true },
-          { id: 3, title: 'فاصل: ابقوا معنا', intro_type: 'interstitial', caption: 'ابقوا معنا.. الحلقة تنطلق الآن على شاشة MIRAI TV', duration: 3, is_enabled: true }
+          { id: 3, title: 'فاصل: ابقوا معنا', intro_type: 'interstitial', caption: 'ابقوا معنا.. الحلقة تنطلق الآن على شاشة MIRAI TV', duration: 3, is_enabled: true },
+          { id: 4, title: 'نهاية الحلقة — شكرًا لمتابعتكم', intro_type: 'outro', caption: 'كل فصل حكاية.. وكل حلقة إبداع.. ومستقبل نصنعه معًا', duration: 4, is_enabled: true }
         ],
         schedules: [
           { id: 1, day_scope: 'today', channel_id: 1, program_title: 'يوميات فصولنا', ep: '01', time: '14:00 - 14:45', status: 'ended', mode: 'جدول زمني' },
@@ -1306,6 +1307,15 @@
 
       // ==================== HELPERS ====================
       const $ = (id) => document.getElementById(id);
+      const escapeAttr = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let editingEpisodeId = null;
+      let editingIntroId = null;
+      function introTypeLabel(t) {
+        if (t === 'channel') return 'مقدمة القناة';
+        if (t === 'program') return 'مقدمة البرنامج';
+        if (t === 'outro') return 'نهاية الحلقة';
+        return 'فاصل تلفزيوني';
+      }
       let toastTimeout = null;
       function showToast(msg) {
         $('toastText').textContent = msg;
@@ -1539,9 +1549,40 @@
         $('liveCountdownBox').classList.add('hidden');
       }
 
+      function extractYouTubeId(url) {
+        if (!url) return null;
+        const s = String(url).trim();
+        if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+        try {
+          const u = new URL(s.startsWith('http') ? s : 'https://' + s);
+          const host = u.hostname.replace(/^(www|m)\./, '').toLowerCase();
+          if (host === 'youtu.be') {
+            const id = u.pathname.replace(/^\//, '').split('/')[0];
+            if (/^[A-Za-z0-9_-]{11}$/.test(id)) return id;
+          }
+          if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+            const v = u.searchParams.get('v');
+            if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+            const pathMatch = u.pathname.match(/\/(embed|shorts|live|v)\/([A-Za-z0-9_-]{11})/);
+            if (pathMatch) return pathMatch[2];
+          }
+        } catch (e) {}
+        const fallback = s.match(/(?:[?&]v=|youtu\.be\/|\/(?:embed|shorts|live|v)\/)([A-Za-z0-9_-]{11})/);
+        return fallback ? fallback[1] : null;
+      }
+
       function parseYouTubeEmbed(url) {
-        const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
-        return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0` : null;
+        const id = extractYouTubeId(url);
+        return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1` : null;
+      }
+
+      function detectVideoType(url, currentType) {
+        const s = String(url || '').trim();
+        if (!s) return currentType;
+        if (extractYouTubeId(s) && /youtu\.?be|youtube\.com|youtube-nocookie\.com/i.test(s)) return 'youtube';
+        if (/vimeo\.com\/\d+/i.test(s)) return 'vimeo';
+        if (/\.m3u8(\?|$)/i.test(s)) return 'hls';
+        return currentType;
       }
 
       function parseVimeoEmbed(url) {
@@ -1620,7 +1661,7 @@
         $('ctrlProgress').value = pct;
         $('ctrlTimeDisplay').textContent = `${formatTimeSec(state.currentTimeSec)} / ${formatTimeSec(ep.duration_seconds)}`;
 
-        if (ep.video_source_type !== 'demo' && ep.video_url) {
+        if (ep.video_url && (ep.video_source_type !== 'demo' || detectVideoType(ep.video_url, 'demo') !== 'demo')) {
           loadExternalVideo(ep.video_source_type, ep.video_url);
         }
 
@@ -1629,18 +1670,21 @@
       }
 
       function loadExternalVideo(type, url) {
-        if (type === 'youtube') {
+        const effectiveType = detectVideoType(url, type);
+        if (effectiveType === 'youtube') {
           const embed = parseYouTubeEmbed(url);
-          if (!embed) return showVideoError('رابط YouTube غير صالح أو غير قابل للتضمين.');
+          if (!embed) return showVideoError('رابط YouTube غير صالح أو غير قابل للتضمين (تأكد من أن الفيديو عام أو غير مدرج وأن التضمين مفعّل في استوديو YouTube).');
           $('broadcastCanvasStage').classList.add('hidden');
           const iframe = $('embedIframe');
+          iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
           iframe.src = embed;
           iframe.classList.remove('hidden');
-        } else if (type === 'vimeo') {
+        } else if (effectiveType === 'vimeo') {
           const embed = parseVimeoEmbed(url);
           if (!embed) return showVideoError('رابط Vimeo غير صالح أو غير قابل للتضمين.');
           $('broadcastCanvasStage').classList.add('hidden');
           const iframe = $('embedIframe');
+          iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
           iframe.src = embed;
           iframe.classList.remove('hidden');
         } else if (['mp4', 'webm', 'direct', 'hls', 'cloud'].includes(type)) {
@@ -1669,6 +1713,10 @@
           vid.onplay = () => {
             $('btnTapToPlayVideo').classList.add('hidden');
             state.isPlaying = true;
+          };
+          vid.onended = () => {
+            state.isPlaying = false;
+            playOutroSequence();
           };
           vid.onerror = () => {
             vid.classList.add('hidden');
@@ -1948,7 +1996,7 @@
 
       let introSequenceTimer = null;
       function playIntroSequence(onComplete) {
-        const enabled = state.intros.filter(i => i.is_enabled);
+        const enabled = state.intros.filter(i => i.is_enabled && i.intro_type !== 'outro');
         if (!enabled.length) {
           if (onComplete) onComplete();
           return;
@@ -1964,16 +2012,58 @@
             return;
           }
           const item = enabled[idx];
-          $('introTypeBadge').textContent = item.intro_type === 'channel' ? 'مقدمة القناة' : (item.intro_type === 'program' ? 'مقدمة البرنامج' : 'فاصل تلفزيوني');
+          $('introTypeBadge').textContent = introTypeLabel(item.intro_type);
           $('introTitleText').textContent = item.title;
           $('introCaptionText').textContent = item.caption || state.settings.slogan_ar;
           clearTimeout(introSequenceTimer);
           introSequenceTimer = setTimeout(() => {
             idx++;
             showStep();
-          }, (item.duration || 3) * 1000);
+          }, (Number(item.duration) || 3) * 1000);
         }
         showStep();
+      }
+
+      function playOutroSequence(onComplete) {
+        const enabled = state.intros.filter(i => i.is_enabled && i.intro_type === 'outro');
+        if (!enabled.length) {
+          if (onComplete) onComplete();
+          return;
+        }
+        let idx = 0;
+        const overlay = $('introOverlay');
+        overlay.classList.remove('hidden');
+
+        function showStep() {
+          if (idx >= enabled.length) {
+            overlay.classList.add('hidden');
+            if (onComplete) onComplete();
+            return;
+          }
+          const item = enabled[idx];
+          $('introTypeBadge').textContent = introTypeLabel(item.intro_type);
+          $('introTitleText').textContent = item.title;
+          $('introCaptionText').textContent = item.caption || state.settings.slogan_ar;
+          clearTimeout(introSequenceTimer);
+          introSequenceTimer = setTimeout(() => {
+            idx++;
+            showStep();
+          }, (Number(item.duration) || 4) * 1000);
+        }
+        showStep();
+      }
+
+      function previewIntroItem(item) {
+        if (!item) return;
+        const overlay = $('introOverlay');
+        overlay.classList.remove('hidden');
+        $('introTypeBadge').textContent = introTypeLabel(item.intro_type);
+        $('introTitleText').textContent = item.title;
+        $('introCaptionText').textContent = item.caption || state.settings.slogan_ar;
+        clearTimeout(introSequenceTimer);
+        introSequenceTimer = setTimeout(() => {
+          overlay.classList.add('hidden');
+        }, (Number(item.duration) || 3) * 1000);
       }
 
       function skipIntroSequence() {
@@ -2221,49 +2311,55 @@
             renderChannelStrip(); renderAdminTab(); showToast('تم حذف القناة');
           }));
         } else if (tab === 'episodes') {
+          const editEp = editingEpisodeId ? state.episodes.find(x => x.id === editingEpisodeId) : null;
+          if (editingEpisodeId && !editEp) editingEpisodeId = null;
           pane.innerHTML = `
-            <h2 class="text-lg font-black text-amber-300 mb-3">إدارة البرامج والحلقات والبيانات التربوية</h2>
+            <h2 class="text-lg font-black text-amber-300 mb-4">إدارة الحلقات، التعديل، ورفع الفيديوهات من الهاتف</h2>
             ${canManageContent() ? `
-            <form id="addEpisodeForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5 p-4 rounded-2xl bg-black/30 border border-white/10 text-xs">
+            <form id="addEpisodeForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white/5 border ${editEp ? 'border-amber-400/60' : 'border-white/10'} rounded-2xl p-4 mb-5 text-xs">
+              <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-extrabold ${editEp ? 'text-amber-300' : 'text-pink-300'}">${editEp ? `تعديل بيانات الحلقة: ${escapeAttr(editEp.title)}` : 'إضافة حلقة جديدة (أو رفع فيديو من الهاتف)'}</span>
+                ${editEp ? `<button id="btnCancelEpEdit" type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-bold cursor-pointer">إلغاء التعديل</button>` : ''}
+              </div>
               <select id="epChId" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
-                ${state.channels.filter(c => !c.is_live_channel).map(c => `<option value="${c.id}">CH ${c.channel_number} — ${c.name}</option>`).join('')}
+                ${state.channels.filter(c => !c.is_live_channel).map(c => `<option value="${c.id}" ${editEp && editEp.channel_id === c.id ? 'selected' : ''}>CH ${c.channel_number}: ${escapeAttr(c.name)}</option>`).join('')}
               </select>
-              <input id="epNum" type="text" value="02" required placeholder="رقم الحلقة" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
-              <input id="epTitle" type="text" required placeholder="عنوان الحلقة" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
-              <input id="epClass" type="text" required placeholder="اسم الفصل (مثل 4/ب)" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
-              <input id="epGrade" type="text" required placeholder="الصف الدراسي" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
-              <input id="epPresenter" type="text" required placeholder="اسم المذيع" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
-              <input id="epObjective" type="text" required placeholder="هدف الحلقة التربوي" class="sm:col-span-2 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epNum" type="text" value="${escapeAttr(editEp ? editEp.episode_number : '02')}" required placeholder="رقم الحلقة" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epTitle" type="text" value="${escapeAttr(editEp ? editEp.title : '')}" required placeholder="عنوان الحلقة" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epClass" type="text" value="${escapeAttr(editEp ? editEp.class_name : '')}" required placeholder="اسم الفصل (مثل 4/ب)" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epGrade" type="text" value="${escapeAttr(editEp ? editEp.grade_level : '')}" required placeholder="الصف الدراسي" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epPresenter" type="text" value="${escapeAttr(editEp ? editEp.presenter_name : '')}" required placeholder="اسم المذيع" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epObjective" type="text" value="${escapeAttr(editEp ? editEp.objective : '')}" required placeholder="هدف الحلقة التربوي" class="sm:col-span-2 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
               <select id="epTokCat" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
-                ${state.tokkatsuCategories.map(t => `<option value="${t}">${t}</option>`).join('')}
+                ${state.tokkatsuCategories.map(t => `<option value="${escapeAttr(t)}" ${editEp && editEp.tokkatsu_category === t ? 'selected' : ''}>${escapeAttr(t)}</option>`).join('')}
               </select>
-              <input id="epTokText" type="text" required placeholder="فلسفة التوكاتسو المرتبطة بالحلقة" class="sm:col-span-3 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epTokText" type="text" value="${escapeAttr(editEp ? editEp.tokkatsu_philosophy : '')}" required placeholder="فلسفة التوكاتسو المرتبطة بالحلقة" class="sm:col-span-3 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
               <select id="epVideoType" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
-                <option value="demo">عرض استوديو مدمج (Demo)</option>
-                <option value="mp4">فيديو مرفوع من الهاتف / MP4 / MOV</option>
-                <option value="youtube">رابط YouTube</option>
-                <option value="vimeo">رابط Vimeo</option>
-                <option value="hls">بث HLS (.m3u8)</option>
+                <option value="demo" ${editEp && editEp.video_source_type === 'demo' ? 'selected' : ''}>عرض استوديو مدمج (Demo)</option>
+                <option value="mp4" ${editEp && editEp.video_source_type === 'mp4' ? 'selected' : ''}>فيديو مرفوع من الهاتف / MP4 / MOV</option>
+                <option value="youtube" ${editEp && editEp.video_source_type === 'youtube' ? 'selected' : ''}>رابط YouTube (عادي / Shorts / Live)</option>
+                <option value="vimeo" ${editEp && editEp.video_source_type === 'vimeo' ? 'selected' : ''}>رابط Vimeo</option>
+                <option value="hls" ${editEp && editEp.video_source_type === 'hls' ? 'selected' : ''}>بث HLS (.m3u8)</option>
               </select>
-              <input id="epVideoUrl" type="text" placeholder="رابط الفيديو أو يُملأ تلقائيًا بعد الرفع من الهاتف" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="epVideoUrl" type="text" value="${escapeAttr(editEp ? (editEp.video_url || '') : '')}" placeholder="رابط الفيديو أو YouTube أو يُملأ بعد الرفع" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
               <select id="epStatus" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
-                <option value="published">منشور ومعتمد للجمهور</option>
-                <option value="draft">مسودة (مخفي عن المشاهد)</option>
+                <option value="published" ${!editEp || editEp.status === 'published' ? 'selected' : ''}>منشور ومعتمد للجمهور</option>
+                <option value="draft" ${editEp && editEp.status === 'draft' ? 'selected' : ''}>مسودة (مخفي عن المشاهد)</option>
               </select>
               <div class="sm:col-span-3 rounded-2xl bg-gradient-to-l from-amber-500/10 via-pink-500/10 to-slate-900/80 border border-dashed border-amber-400/45 p-3.5 space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2 text-amber-300 font-extrabold">
                     <i data-lucide="smartphone" class="w-4 h-4"></i>
-                    <span>رفع فيديو طويل مباشرة من الهاتف أو الجهاز (MP4 / MOV / WebM — حتى 2 جيجابايت)</span>
+                    <span>${editEp ? 'استبدال ملف الفيديو من الهاتف أو الجهاز (اختياري)' : 'رفع فيديو طويل مباشرة من الهاتف أو الجهاز (MP4 / MOV / WebM — حتى 2 جيجابايت)'}</span>
                   </div>
-                  <span id="epUploadMeta" class="text-[11px] text-pink-200 font-bold">يدعم الفيديوهات الطويلة (ساعة فأكثر) بالرفع المجزأ</span>
+                  <span id="epUploadMeta" class="text-[11px] text-pink-200 font-bold">يدعم الفيديوهات الطويلة وروابط YouTube / Shorts</span>
                 </div>
                 <label class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/40 text-amber-200 font-black cursor-pointer transition">
                   <i data-lucide="upload-cloud" class="w-5 h-5"></i>
                   <span>اختر فيديو من معرض الهاتف أو الملفات</span>
                   <input id="epVideoFile" type="file" accept="video/*,.mp4,.mov,.webm,.m4v" class="hidden" />
                 </label>
-                <input id="epDetectedDuration" type="hidden" value="240" />
+                <input id="epDetectedDuration" type="hidden" value="${editEp ? (editEp.duration_seconds || 240) : 240}" />
                 <div id="epUploadProgressWrap" class="hidden space-y-1">
                   <div class="flex justify-between text-[11px] text-slate-200 font-bold">
                     <span id="epUploadStatusText">جاري تجهيز الفيديو...</span>
@@ -2277,24 +2373,25 @@
               </div>
               <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-2 pt-1">
                 <label class="inline-flex items-center gap-1.5 text-emerald-300 font-bold">
-                  <input id="epConsent" type="checkbox" checked class="accent-emerald-400" />
+                  <input id="epConsent" type="checkbox" ${!editEp || editEp.guardian_consent !== false ? 'checked' : ''} class="accent-emerald-400" />
                   <span>تم التحقق من موافقة ولي الأمر وإدارة المدرسة للنشر</span>
                 </label>
                 <div class="flex gap-2">
                   <button id="btnTestVideoUrl" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-bold cursor-pointer">اختبار الرابط</button>
-                  <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 text-slate-950 font-black cursor-pointer">حفظ الحلقة</button>
+                  <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 text-slate-950 font-black cursor-pointer">${editEp ? 'حفظ التعديلات' : 'حفظ الحلقة'}</button>
                 </div>
               </div>
             </form>` : ''}
             <div class="space-y-2">
               ${state.episodes.map(ep => `
-                <div class="rounded-xl bg-white/5 border border-white/10 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="rounded-xl bg-white/5 border ${editingEpisodeId === ep.id ? 'border-amber-400/60' : 'border-white/10'} p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div>
-                    <div class="font-extrabold text-white">ح ${ep.episode_number}: ${ep.title} <span class="text-slate-400">(${ep.class_name})</span></div>
-                    <div class="text-[11px] text-slate-300">الحالة: <strong class="${ep.status === 'published' ? 'text-emerald-300' : 'text-amber-300'}">${ep.status}</strong> • الاعتماد التربوي: <strong>${ep.approval_status}</strong> • ${ep.is_demo ? 'تجريبي' : 'حقيقي'}</div>
+                    <div class="font-extrabold text-white">ح ${escapeAttr(ep.episode_number)}: ${escapeAttr(ep.title)} <span class="text-slate-400">(${escapeAttr(ep.class_name)})</span></div>
+                    <div class="text-[11px] text-slate-300">الحالة: <strong class="${ep.status === 'published' ? 'text-emerald-300' : 'text-amber-300'}">${ep.status}</strong> • المصدر: <strong>${escapeAttr(ep.video_source_type || 'demo')}</strong> • ${ep.is_demo ? 'تجريبي' : 'حقيقي'}</div>
                   </div>
-                  <div class="flex items-center gap-1.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
                     <button type="button" data-watch-ep="${ep.id}" data-watch-ch="${ep.channel_id}" class="px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 text-amber-200 font-bold cursor-pointer">تشغيل على الشاشة</button>
+                    ${canManageContent() ? `<button type="button" data-edit-ep="${ep.id}" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 font-bold cursor-pointer">تعديل</button>` : ''}
                     <button type="button" data-pub-ep="${ep.id}" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 font-bold cursor-pointer">${ep.status === 'published' && ep.approval_status === 'approved' ? 'تحويل لمسودة' : 'اعتماد ونشر'}</button>
                     ${canManageContent() ? `<button type="button" data-del-ep="${ep.id}" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-200 cursor-pointer">حذف</button>` : ''}
                   </div>
@@ -2302,6 +2399,20 @@
               `).join('')}
             </div>
           `;
+          if ($('btnCancelEpEdit')) {
+            $('btnCancelEpEdit').addEventListener('click', () => {
+              editingEpisodeId = null;
+              renderAdminTab();
+            });
+          }
+          if ($('epVideoUrl')) {
+            $('epVideoUrl').addEventListener('input', () => {
+              const detected = detectVideoType($('epVideoUrl').value, $('epVideoType').value);
+              if (detected !== $('epVideoType').value) {
+                $('epVideoType').value = detected;
+              }
+            });
+          }
           if ($('btnTestVideoUrl')) {
             $('btnTestVideoUrl').addEventListener('click', () => {
               const t = $('epVideoType').value;
@@ -2386,6 +2497,38 @@
               const chId = Number($('epChId').value);
               const prog = state.programs.find(p => p.channel_id === chId) || state.programs[0];
               const isPub = $('epStatus').value === 'published';
+              const rawUrl = $('epVideoUrl').value.trim();
+              const vType = detectVideoType(rawUrl, $('epVideoType').value);
+
+              if (editingEpisodeId) {
+                const target = state.episodes.find(x => x.id === editingEpisodeId);
+                if (target) {
+                  target.channel_id = chId;
+                  target.program_id = prog ? prog.id : target.program_id;
+                  target.episode_number = $('epNum').value.trim();
+                  target.title = $('epTitle').value.trim();
+                  target.class_name = $('epClass').value.trim();
+                  target.grade_level = $('epGrade').value.trim();
+                  target.presenter_name = $('epPresenter').value.trim();
+                  target.duration_seconds = Number($('epDetectedDuration').value || target.duration_seconds || 240);
+                  target.objective = $('epObjective').value.trim();
+                  target.tokkatsu_category = $('epTokCat').value;
+                  target.tokkatsu_philosophy = $('epTokText').value.trim();
+                  target.video_source_type = vType;
+                  target.video_url = rawUrl;
+                  target.status = isPub ? 'published' : 'draft';
+                  target.approval_status = isPub ? 'approved' : 'pending';
+                  target.guardian_consent = $('epConsent').checked;
+                  target.is_demo = (vType === 'demo' && !rawUrl) ? target.is_demo : false;
+                  editingEpisodeId = null;
+                  logAuditLocal(`تعديل بيانات الحلقة: ${target.title}`);
+                  renderPlayer();
+                  renderAdminTab();
+                  showToast('تم حفظ تعديلات الحلقة بنجاح!');
+                  return;
+                }
+              }
+
               const newEp = {
                 id: Date.now(), channel_id: chId, program_id: prog.id,
                 episode_number: $('epNum').value.trim(), title: $('epTitle').value.trim(),
@@ -2397,7 +2540,7 @@
                 targeted_skills: ['التعاون', 'تحمل المسؤولية', 'التواصل'],
                 observed_skills: ['التعاون'], targeted_values: ['الاحترام المتبادل'],
                 educational_impact: 'تم تسجيل النشاط التربوي بنجاح.', impact_indicators: 'مشاركة طلاب الفصل بفاعلية.',
-                video_source_type: $('epVideoType').value, video_url: $('epVideoUrl').value.trim(),
+                video_source_type: vType, video_url: rawUrl,
                 status: isPub ? 'published' : 'draft', approval_status: isPub ? 'approved' : 'pending',
                 visibility: 'public', guardian_consent: $('epConsent').checked, is_demo: false
               };
@@ -2415,6 +2558,13 @@
               }
             });
           }
+          pane.querySelectorAll('[data-edit-ep]').forEach(b => b.addEventListener('click', () => {
+            editingEpisodeId = Number(b.dataset.editEp);
+            renderAdminTab();
+            const f = $('addEpisodeForm');
+            if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('عدّل بيانات الحلقة ثم اضغط حفظ التعديلات');
+          }));
           pane.querySelectorAll('[data-pub-ep]').forEach(b => b.addEventListener('click', () => {
             const ep = state.episodes.find(x => x.id === Number(b.dataset.pubEp));
             if (ep) {
@@ -2523,24 +2673,105 @@
             showToast('تم تحديث إعدادات البث المباشر');
           });
         } else if (tab === 'intros') {
+          const editIt = editingIntroId ? state.intros.find(x => x.id === editingIntroId) : null;
+          if (editingIntroId && !editIt) editingIntroId = null;
           pane.innerHTML = `
-            <h2 class="text-lg font-black text-amber-300 mb-4">إدارة المقدمات والفواصل التلفزيونية</h2>
-            <p class="text-xs text-slate-300 mb-4">التسلسل الافتراضي: مقدمة القناة ← مقدمة البرنامج ← الفاصل التلفزيوني ← الحلقة</p>
+            <h2 class="text-lg font-black text-amber-300 mb-2">إدارة المقدمات والفواصل والنهايات التلفزيونية</h2>
+            <p class="text-xs text-slate-300 mb-4">التسلسل: مقدمة القناة ← مقدمة البرنامج ← الفاصل التلفزيوني ← الحلقة ← نهاية الحلقة (تتر الختام)</p>
+            ${canManageContent() ? `
+            <form id="introEditForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white/5 border ${editIt ? 'border-amber-400/60' : 'border-white/10'} rounded-2xl p-4 mb-5 text-xs">
+              <div class="sm:col-span-3 flex items-center justify-between gap-2 mb-1">
+                <span class="font-extrabold ${editIt ? 'text-amber-300' : 'text-pink-300'}">${editIt ? `تعديل: ${escapeAttr(editIt.title)}` : 'إضافة مقدمة / فاصل / نهاية جديدة'}</span>
+                ${editIt ? `<button id="btnCancelIntroEdit" type="button" class="px-3 py-1 rounded-lg bg-white/10 text-slate-200 font-bold cursor-pointer">إلغاء</button>` : ''}
+              </div>
+              <select id="inType" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
+                <option value="channel" ${editIt && editIt.intro_type === 'channel' ? 'selected' : ''}>مقدمة القناة</option>
+                <option value="program" ${editIt && editIt.intro_type === 'program' ? 'selected' : ''}>مقدمة البرنامج</option>
+                <option value="interstitial" ${!editIt || editIt.intro_type === 'interstitial' ? 'selected' : ''}>فاصل تلفزيوني</option>
+                <option value="outro" ${editIt && editIt.intro_type === 'outro' ? 'selected' : ''}>نهاية الحلقة (تتر الختام)</option>
+              </select>
+              <input id="inTitle" type="text" value="${escapeAttr(editIt ? editIt.title : '')}" required placeholder="العنوان (مثل: فاصل إعلاني / نهاية الحلقة)" class="sm:col-span-2 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="inCaption" type="text" value="${escapeAttr(editIt ? editIt.caption : '')}" required placeholder="النص الذي سيظهر على الشاشة" class="sm:col-span-2 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="inDuration" type="number" min="1" max="30" value="${editIt ? (editIt.duration || 3) : 3}" required placeholder="المدة بالثواني" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <div class="sm:col-span-3 flex items-center justify-between gap-2 pt-1">
+                <label class="inline-flex items-center gap-2 text-emerald-300 font-bold">
+                  <input id="inEnabled" type="checkbox" ${!editIt || editIt.is_enabled ? 'checked' : ''} class="accent-emerald-400" />
+                  <span>مفعّل للعرض</span>
+                </label>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 text-slate-950 font-black cursor-pointer">${editIt ? 'حفظ التعديل' : 'إضافة العنصر'}</button>
+              </div>
+            </form>` : ''}
             <div class="space-y-2.5">
               ${state.intros.map(item => `
-                <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 flex items-center justify-between gap-2 text-xs">
+                <div class="rounded-xl bg-white/5 border ${editingIntroId === item.id ? 'border-amber-400/60' : 'border-white/10'} p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div>
-                    <div class="font-extrabold text-white">${item.title}</div>
-                    <div class="text-slate-400">${item.caption} • المدة: ${item.duration} ثوانٍ</div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${item.intro_type === 'outro' ? 'bg-pink-500/25 text-pink-200' : 'bg-amber-400/20 text-amber-200'}">${introTypeLabel(item.intro_type)}</span>
+                      <span class="font-extrabold text-white">${escapeAttr(item.title)}</span>
+                    </div>
+                    <div class="text-slate-400 mt-1">${escapeAttr(item.caption)} • المدة: ${item.duration} ثوانٍ</div>
                   </div>
-                  <button type="button" data-toggle-intro="${item.id}" class="px-3 py-1.5 rounded-xl font-bold cursor-pointer ${item.is_enabled ? 'bg-emerald-500/20 text-emerald-200' : 'bg-white/10 text-slate-400'}">${item.is_enabled ? 'مفعّل' : 'معطّل'}</button>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-preview-intro="${item.id}" class="px-2.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 font-bold cursor-pointer">معاينة</button>
+                    ${canManageContent() ? `<button type="button" data-edit-intro="${item.id}" class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 font-bold cursor-pointer">تعديل</button>` : ''}
+                    <button type="button" data-toggle-intro="${item.id}" class="px-3 py-1.5 rounded-xl font-bold cursor-pointer ${item.is_enabled ? 'bg-emerald-500/20 text-emerald-200' : 'bg-white/10 text-slate-400'}">${item.is_enabled ? 'مفعّل' : 'معطّل'}</button>
+                    ${canManageContent() ? `<button type="button" data-del-intro="${item.id}" class="px-2.5 py-1.5 rounded-xl bg-red-500/20 text-red-200 cursor-pointer">حذف</button>` : ''}
+                  </div>
                 </div>
               `).join('')}
             </div>
           `;
+          if ($('btnCancelIntroEdit')) {
+            $('btnCancelIntroEdit').addEventListener('click', () => {
+              editingIntroId = null;
+              renderAdminTab();
+            });
+          }
+          if ($('introEditForm')) {
+            $('introEditForm').addEventListener('submit', (e) => {
+              e.preventDefault();
+              const obj = {
+                intro_type: $('inType').value,
+                title: $('inTitle').value.trim(),
+                caption: $('inCaption').value.trim(),
+                duration: Math.max(1, Math.min(30, Number($('inDuration').value) || 3)),
+                is_enabled: $('inEnabled').checked
+              };
+              if (editingIntroId) {
+                const it = state.intros.find(x => x.id === editingIntroId);
+                if (it) Object.assign(it, obj);
+                editingIntroId = null;
+                logAuditLocal(`تعديل المقدمة/الفاصل/النهاية: ${obj.title}`);
+                showToast('تم حفظ تعديل المقدمة/الفاصل/النهاية!');
+              } else {
+                state.intros.push(Object.assign({ id: Date.now() }, obj));
+                logAuditLocal(`إضافة مقدمة/فاصل/نهاية: ${obj.title}`);
+                showToast('تمت الإضافة بنجاح!');
+              }
+              renderAdminTab();
+            });
+          }
+          pane.querySelectorAll('[data-edit-intro]').forEach(b => b.addEventListener('click', () => {
+            editingIntroId = Number(b.dataset.editIntro);
+            renderAdminTab();
+            const f = $('introEditForm');
+            if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }));
+          pane.querySelectorAll('[data-preview-intro]').forEach(b => b.addEventListener('click', () => {
+            const it = state.intros.find(x => x.id === Number(b.dataset.previewIntro));
+            if (it) previewIntroItem(it);
+          }));
           pane.querySelectorAll('[data-toggle-intro]').forEach(b => b.addEventListener('click', () => {
             const it = state.intros.find(x => x.id === Number(b.dataset.toggleIntro));
-            if (it) { it.is_enabled = !it.is_enabled; logAuditLocal(`تعديل حالة المقدمة/الفاصل: ${it.title}`); renderAdminTab(); }
+            if (it) { it.is_enabled = !it.is_enabled; logAuditLocal(`تعديل حالة المقدمة/الفاصل/النهاية: ${it.title}`); renderAdminTab(); }
+          }));
+          pane.querySelectorAll('[data-del-intro]').forEach(b => b.addEventListener('click', () => {
+            const id = Number(b.dataset.delIntro);
+            state.intros = state.intros.filter(x => x.id !== id);
+            if (editingIntroId === id) editingIntroId = null;
+            logAuditLocal(`حذف مقدمة/فاصل/نهاية #${id}`);
+            renderAdminTab();
+            showToast('تم حذف العنصر');
           }));
         } else if (tab === 'identity') {
           const s = state.settings;
