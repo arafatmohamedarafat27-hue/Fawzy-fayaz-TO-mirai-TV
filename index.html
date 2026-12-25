@@ -392,14 +392,18 @@
                 </div>
 
                 <!-- Intro / Interstitial Full Overlay -->
-                <div id="introOverlay" class="hidden absolute inset-0 z-30 bg-[#060916]/95 flex flex-col items-center justify-center text-center p-6">
-                  <div class="aura-spin w-28 h-28 rounded-full bg-gradient-to-tr from-amber-400/40 to-pink-400/40 blur-2xl absolute"></div>
-                  <img id="introLogoImg" src="" alt="Intro Logo" class="relative w-36 sm:w-48 h-auto rounded-2xl border border-amber-300/40 shadow-2xl mb-4" />
-                  <span id="introTypeBadge" class="relative px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold mb-2">مقدمة القناة</span>
-                  <h3 id="introTitleText" class="relative text-xl sm:text-2xl font-black text-white mb-2"></h3>
-                  <p id="introCaptionText" class="relative text-xs sm:text-sm text-pink-200 max-w-lg mb-5"></p>
-                  <button id="btnSkipIntro" type="button" class="relative px-5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold flex items-center gap-2 cursor-pointer">
-                    <span>تخطي المقدمة</span>
+                <div id="introOverlay" class="hidden absolute inset-0 z-30 bg-[#060916] flex flex-col items-center justify-center text-center p-4 overflow-hidden">
+                  <video id="introVideo" class="hidden absolute inset-0 w-full h-full object-contain bg-black z-10" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" preload="auto"></video>
+                  <iframe id="introIframe" class="hidden absolute inset-0 w-full h-full border-0 z-10" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                  <div id="introCardContent" class="relative z-20 flex flex-col items-center justify-center">
+                    <div class="aura-spin w-28 h-28 rounded-full bg-gradient-to-tr from-amber-400/40 to-pink-400/40 blur-2xl absolute"></div>
+                    <img id="introLogoImg" src="" alt="Intro Logo" class="relative w-36 sm:w-48 h-auto rounded-2xl border border-amber-300/40 shadow-2xl mb-4" />
+                    <span id="introTypeBadge" class="relative px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold mb-2">مقدمة القناة</span>
+                    <h3 id="introTitleText" class="relative text-xl sm:text-2xl font-black text-white mb-2"></h3>
+                    <p id="introCaptionText" class="relative text-xs sm:text-sm text-pink-200 max-w-lg mb-5"></p>
+                  </div>
+                  <button id="btnSkipIntro" type="button" class="absolute bottom-4 left-4 z-40 px-4 py-2 rounded-xl bg-black/70 hover:bg-black/90 backdrop-blur-md border border-white/25 text-white text-xs font-bold flex items-center gap-2 cursor-pointer">
+                    <span>تخطي</span>
                     <i data-lucide="skip-forward" class="w-4 h-4"></i>
                   </button>
                 </div>
@@ -1995,6 +1999,94 @@
       }
 
       let introSequenceTimer = null;
+
+      function stopIntroMedia() {
+        const iv = $('introVideo');
+        if (iv) {
+          iv.onended = null;
+          iv.onerror = null;
+          iv.pause();
+          iv.removeAttribute('src');
+          iv.load();
+          iv.classList.add('hidden');
+        }
+        const iif = $('introIframe');
+        if (iif) {
+          iif.src = 'about:blank';
+          iif.classList.add('hidden');
+        }
+        if ($('introCardContent')) $('introCardContent').classList.remove('hidden');
+      }
+
+      function showIntroStep(item, onDone) {
+        clearTimeout(introSequenceTimer);
+        stopIntroMedia();
+        const overlay = $('introOverlay');
+        overlay.classList.remove('hidden');
+        const badge = $('introTypeBadge');
+        if (badge) badge.textContent = introTypeLabel(item.intro_type);
+        if ($('introTitleText')) $('introTitleText').textContent = item.title || '';
+        if ($('introCaptionText')) $('introCaptionText').textContent = item.caption || state.settings.slogan_ar;
+
+        const mediaUrl = (item.video_url || '').trim();
+        const mediaType = detectVideoType(mediaUrl, item.video_source_type || 'graphic');
+        const fallbackMs = Math.max(1, Number(item.duration) || 4) * 1000;
+
+        if (mediaUrl && mediaType !== 'graphic') {
+          if (mediaType === 'youtube') {
+            const embed = parseYouTubeEmbed(mediaUrl);
+            if (embed) {
+              if ($('introCardContent')) $('introCardContent').classList.add('hidden');
+              const iif = $('introIframe');
+              iif.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+              iif.src = embed;
+              iif.classList.remove('hidden');
+              introSequenceTimer = setTimeout(onDone, Math.max(4000, fallbackMs));
+              return;
+            }
+          } else if (mediaType === 'vimeo') {
+            const embed = parseVimeoEmbed(mediaUrl);
+            if (embed) {
+              if ($('introCardContent')) $('introCardContent').classList.add('hidden');
+              const iif = $('introIframe');
+              iif.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+              iif.src = embed;
+              iif.classList.remove('hidden');
+              introSequenceTimer = setTimeout(onDone, Math.max(4000, fallbackMs));
+              return;
+            }
+          } else if (['mp4', 'webm', 'direct', 'hls', 'cloud'].includes(mediaType)) {
+            if ($('introCardContent')) $('introCardContent').classList.add('hidden');
+            const iv = $('introVideo');
+            iv.src = mediaUrl;
+            iv.muted = state.isMuted;
+            iv.volume = state.isMuted ? 0 : state.volume / 100;
+            iv.classList.remove('hidden');
+            iv.load();
+            iv.onended = () => {
+              clearTimeout(introSequenceTimer);
+              onDone();
+            };
+            iv.onerror = () => {
+              stopIntroMedia();
+              introSequenceTimer = setTimeout(onDone, Math.min(fallbackMs, 3000));
+            };
+            const p = iv.play();
+            if (p !== undefined) {
+              p.catch(() => {
+                // Mobile autoplay fallback: try muted play inline
+                iv.muted = true;
+                iv.play().catch(() => {});
+              });
+            }
+            // Safety cap in case duration is missing or video hangs
+            introSequenceTimer = setTimeout(onDone, Math.max(fallbackMs + 10000, 120000));
+            return;
+          }
+        }
+        introSequenceTimer = setTimeout(onDone, fallbackMs);
+      }
+
       function playIntroSequence(onComplete) {
         const enabled = state.intros.filter(i => i.is_enabled && i.intro_type !== 'outro');
         if (!enabled.length) {
@@ -2002,26 +2094,16 @@
           return;
         }
         let idx = 0;
-        const overlay = $('introOverlay');
-        overlay.classList.remove('hidden');
-
-        function showStep() {
+        function next() {
           if (idx >= enabled.length) {
-            overlay.classList.add('hidden');
+            skipIntroSequence();
             if (onComplete) onComplete();
             return;
           }
-          const item = enabled[idx];
-          $('introTypeBadge').textContent = introTypeLabel(item.intro_type);
-          $('introTitleText').textContent = item.title;
-          $('introCaptionText').textContent = item.caption || state.settings.slogan_ar;
-          clearTimeout(introSequenceTimer);
-          introSequenceTimer = setTimeout(() => {
-            idx++;
-            showStep();
-          }, (Number(item.duration) || 3) * 1000);
+          const item = enabled[idx++];
+          showIntroStep(item, next);
         }
-        showStep();
+        next();
       }
 
       function playOutroSequence(onComplete) {
@@ -2031,43 +2113,26 @@
           return;
         }
         let idx = 0;
-        const overlay = $('introOverlay');
-        overlay.classList.remove('hidden');
-
-        function showStep() {
+        function next() {
           if (idx >= enabled.length) {
-            overlay.classList.add('hidden');
+            skipIntroSequence();
             if (onComplete) onComplete();
             return;
           }
-          const item = enabled[idx];
-          $('introTypeBadge').textContent = introTypeLabel(item.intro_type);
-          $('introTitleText').textContent = item.title;
-          $('introCaptionText').textContent = item.caption || state.settings.slogan_ar;
-          clearTimeout(introSequenceTimer);
-          introSequenceTimer = setTimeout(() => {
-            idx++;
-            showStep();
-          }, (Number(item.duration) || 4) * 1000);
+          const item = enabled[idx++];
+          showIntroStep(item, next);
         }
-        showStep();
+        next();
       }
 
       function previewIntroItem(item) {
         if (!item) return;
-        const overlay = $('introOverlay');
-        overlay.classList.remove('hidden');
-        $('introTypeBadge').textContent = introTypeLabel(item.intro_type);
-        $('introTitleText').textContent = item.title;
-        $('introCaptionText').textContent = item.caption || state.settings.slogan_ar;
-        clearTimeout(introSequenceTimer);
-        introSequenceTimer = setTimeout(() => {
-          overlay.classList.add('hidden');
-        }, (Number(item.duration) || 3) * 1000);
+        showIntroStep(item, () => skipIntroSequence());
       }
 
       function skipIntroSequence() {
         clearTimeout(introSequenceTimer);
+        stopIntroMedia();
         $('introOverlay').classList.add('hidden');
       }
 
@@ -2675,9 +2740,10 @@
         } else if (tab === 'intros') {
           const editIt = editingIntroId ? state.intros.find(x => x.id === editingIntroId) : null;
           if (editingIntroId && !editIt) editingIntroId = null;
+          const curSrcType = editIt ? (editIt.video_source_type || (editIt.video_url ? detectVideoType(editIt.video_url, 'mp4') : 'graphic')) : 'graphic';
           pane.innerHTML = `
-            <h2 class="text-lg font-black text-amber-300 mb-2">إدارة المقدمات والفواصل والنهايات التلفزيونية</h2>
-            <p class="text-xs text-slate-300 mb-4">التسلسل: مقدمة القناة ← مقدمة البرنامج ← الفاصل التلفزيوني ← الحلقة ← نهاية الحلقة (تتر الختام)</p>
+            <h2 class="text-lg font-black text-amber-300 mb-2">إدارة المقدمات والفواصل والنهايات (بطاقة أو فيديو)</h2>
+            <p class="text-xs text-slate-300 mb-4">التسلسل: مقدمة القناة ← مقدمة البرنامج ← الفاصل التلفزيوني ← الحلقة ← نهاية الحلقة (تتر الختام). يمكنك جعل أي عنصر **فيديو مرفوع** أو **رابط YouTube** أو **بطاقة نصية**.</p>
             ${canManageContent() ? `
             <form id="introEditForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white/5 border ${editIt ? 'border-amber-400/60' : 'border-white/10'} rounded-2xl p-4 mb-5 text-xs">
               <div class="sm:col-span-3 flex items-center justify-between gap-2 mb-1">
@@ -2690,9 +2756,27 @@
                 <option value="interstitial" ${!editIt || editIt.intro_type === 'interstitial' ? 'selected' : ''}>فاصل تلفزيوني</option>
                 <option value="outro" ${editIt && editIt.intro_type === 'outro' ? 'selected' : ''}>نهاية الحلقة (تتر الختام)</option>
               </select>
-              <input id="inTitle" type="text" value="${escapeAttr(editIt ? editIt.title : '')}" required placeholder="العنوان (مثل: فاصل إعلاني / نهاية الحلقة)" class="sm:col-span-2 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
-              <input id="inCaption" type="text" value="${escapeAttr(editIt ? editIt.caption : '')}" required placeholder="النص الذي سيظهر على الشاشة" class="sm:col-span-2 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
-              <input id="inDuration" type="number" min="1" max="30" value="${editIt ? (editIt.duration || 3) : 3}" required placeholder="المدة بالثواني" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="inTitle" type="text" value="${escapeAttr(editIt ? editIt.title : '')}" required placeholder="العنوان (مثل: مقدمة القناة / فاصل)" class="sm:col-span-2 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="inCaption" type="text" value="${escapeAttr(editIt ? editIt.caption : '')}" placeholder="النص الذي يظهر إذا كان بطاقة نصية" class="sm:col-span-2 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <input id="inDuration" type="number" min="1" max="120" value="${editIt ? (editIt.duration || 4) : 4}" required placeholder="المدة بالثواني" class="bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <select id="inVideoType" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
+                <option value="graphic" ${curSrcType === 'graphic' ? 'selected' : ''}>بطاقة جرافيك (بدون فيديو)</option>
+                <option value="mp4" ${curSrcType === 'mp4' ? 'selected' : ''}>فيديو مرفوع / MP4 / MOV</option>
+                <option value="youtube" ${curSrcType === 'youtube' ? 'selected' : ''}>رابط YouTube (عادي / Shorts)</option>
+                <option value="vimeo" ${curSrcType === 'vimeo' ? 'selected' : ''}>رابط Vimeo</option>
+              </select>
+              <input id="inVideoUrl" type="text" value="${escapeAttr(editIt ? (editIt.video_url || '') : '')}" placeholder="رابط الفيديو أو YouTube (اختياري)" class="sm:col-span-2 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-white" />
+              <div class="sm:col-span-3 rounded-xl bg-amber-500/10 border border-dashed border-amber-400/40 p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold text-amber-200 flex items-center gap-1.5"><i data-lucide="film" class="w-4 h-4"></i> رفع فيديو للمقدمة أو الفاصل من الهاتف / الجهاز</span>
+                  <span id="inUploadStatus" class="text-[11px] text-slate-300">MP4 / MOV / WebM (يُحفظ في Supabase Storage)</span>
+                </div>
+                <label class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/40 text-amber-200 font-black cursor-pointer transition">
+                  <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                  <span>اختر فيديو المقدمة أو الفاصل</span>
+                  <input id="inVideoFile" type="file" accept="video/*,.mp4,.mov,.webm,.m4v" class="hidden" />
+                </label>
+              </div>
               <div class="sm:col-span-3 flex items-center justify-between gap-2 pt-1">
                 <label class="inline-flex items-center gap-2 text-emerald-300 font-bold">
                   <input id="inEnabled" type="checkbox" ${!editIt || editIt.is_enabled ? 'checked' : ''} class="accent-emerald-400" />
@@ -2707,9 +2791,10 @@
                   <div>
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${item.intro_type === 'outro' ? 'bg-pink-500/25 text-pink-200' : 'bg-amber-400/20 text-amber-200'}">${introTypeLabel(item.intro_type)}</span>
+                      ${item.video_url ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/20 text-sky-200">فيديو (${escapeAttr(detectVideoType(item.video_url, item.video_source_type || 'mp4'))})</span>` : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/10 text-slate-300">بطاقة</span>`}
                       <span class="font-extrabold text-white">${escapeAttr(item.title)}</span>
                     </div>
-                    <div class="text-slate-400 mt-1">${escapeAttr(item.caption)} • المدة: ${item.duration} ثوانٍ</div>
+                    <div class="text-slate-400 mt-1">${escapeAttr(item.caption || '')} • المدة: ${item.duration} ثوانٍ</div>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5">
                     <button type="button" data-preview-intro="${item.id}" class="px-2.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 font-bold cursor-pointer">معاينة</button>
@@ -2727,14 +2812,66 @@
               renderAdminTab();
             });
           }
+          if ($('inVideoUrl')) {
+            $('inVideoUrl').addEventListener('input', () => {
+              const u = $('inVideoUrl').value.trim();
+              if (!u) return;
+              const det = detectVideoType(u, $('inVideoType').value === 'graphic' ? 'mp4' : $('inVideoType').value);
+              $('inVideoType').value = det;
+            });
+          }
+          if ($('inVideoFile')) {
+            $('inVideoFile').addEventListener('change', async (ev) => {
+              const file = ev.target.files[0];
+              if (!file) return;
+              const statusEl = $('inUploadStatus');
+              statusEl.textContent = `جاري تجهيز الفيديو (${formatBytes(file.size)})...`;
+              const localUrl = URL.createObjectURL(file);
+              const probe = document.createElement('video');
+              probe.preload = 'metadata';
+              probe.src = localUrl;
+              probe.onloadedmetadata = () => {
+                if (probe.duration && isFinite(probe.duration)) {
+                  $('inDuration').value = String(Math.max(1, Math.min(120, Math.round(probe.duration))));
+                }
+              };
+              if (sbClient) {
+                try {
+                  statusEl.textContent = 'جاري رفع الفيديو إلى Supabase Storage...';
+                  const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
+                  const path = `intros/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+                  const { error: upErr } = await sbClient.storage.from('mirai-videos').upload(path, file, { contentType: file.type || 'video/mp4', upsert: false });
+                  if (upErr) throw new Error('تعذر الرفع إلى Supabase (تأكد من تسجيل الدخول وأن الحجم أقل من 50MB أو استخدم رابط YouTube)');
+                  const { data: pubData } = sbClient.storage.from('mirai-videos').getPublicUrl(path);
+                  $('inVideoType').value = 'mp4';
+                  $('inVideoUrl').value = pubData.publicUrl;
+                  statusEl.textContent = 'تم رفع فيديو المقدمة/الفاصل بنجاح!';
+                  showToast('تم رفع الفيديو بنجاح — اضغط حفظ العنصر!');
+                  return;
+                } catch (err) {
+                  statusEl.textContent = err.message;
+                  showToast(err.message);
+                  return;
+                }
+              }
+              $('inVideoType').value = 'mp4';
+              $('inVideoUrl').value = localUrl;
+              statusEl.textContent = 'تم تجهيز الفيديو للمعاينة المحلية';
+              showToast('تم تجهيز الفيديو — اضغط حفظ!');
+            });
+          }
           if ($('introEditForm')) {
             $('introEditForm').addEventListener('submit', (e) => {
               e.preventDefault();
+              const vUrl = $('inVideoUrl').value.trim();
+              const vType = vUrl ? detectVideoType(vUrl, $('inVideoType').value === 'graphic' ? 'mp4' : $('inVideoType').value) : 'graphic';
               const obj = {
                 intro_type: $('inType').value,
                 title: $('inTitle').value.trim(),
                 caption: $('inCaption').value.trim(),
-                duration: Math.max(1, Math.min(30, Number($('inDuration').value) || 3)),
+                duration: Math.max(1, Math.min(120, Number($('inDuration').value) || 4)),
+                video_source_type: vType,
+                video_url: vUrl,
                 is_enabled: $('inEnabled').checked
               };
               if (editingIntroId) {
